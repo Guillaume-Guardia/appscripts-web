@@ -49,35 +49,6 @@
 	box-shadow: var(--ombre);
 }
 
-/* Postes affichés : en cours, à venir, terminés */
-.pastilles {
-	display: flex;
-	gap: 6px;
-	min-width: 0;
-	padding: 0;
-	border: 0;
-	margin: 0 0 12px;
-	overflow-x: auto;
-}
-
-.pastilles button {
-	flex-shrink: 0;
-	min-height: 34px;
-	padding: 4px 14px;
-	border: 1px solid var(--bord);
-	border-radius: 999px;
-	background: var(--surface);
-	color: var(--texte);
-	font-size: 14px;
-	white-space: nowrap;
-}
-
-.pastilles button[aria-pressed="true"] {
-	border-color: var(--accent);
-	background: var(--accent);
-	color: var(--sur-accent);
-}
-
 /* La place du bouton flottant, sous le dernier élément. */
 .liste {
 	padding-bottom: 76px;
@@ -160,9 +131,17 @@ button.ligne-carte.contenu-carte {
 	color: var(--accent);
 }
 
-.ligne-carte.a-venir,
-.ligne-carte.termine {
+/* Postes qui ne comptent pas dans le mois affiché, repliés sous les autres */
+.ligne-carte.hors-mois {
 	opacity: 0.75;
+}
+
+.hors-mois > summary {
+	margin: 20px 4px 4px;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--texte-doux);
+	cursor: pointer;
 }
 
 .detail.quand {
@@ -179,7 +158,7 @@ button.ligne-carte.contenu-carte {
 	color: var(--texte-doux);
 }
 
-/* Mois du bilan, entre ses deux flèches */
+/* Mois affiché, entre ses deux flèches */
 .choix-mois {
 	display: flex;
 	align-items: center;
