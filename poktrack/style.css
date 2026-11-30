@@ -3272,9 +3272,7 @@ main:has(#onglet-sessions) {
 	font-weight: 400;
 }
 
-/* Le montant ne rétrécit pas (c'est aussi un strong) : le nom passe à la ligne. */
 .brique-session-haut > .montant {
-	flex: none;
 	font-size: 1.2rem;
 	white-space: nowrap;
 }
