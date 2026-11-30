@@ -144,6 +144,17 @@
 			]
 		},
 		{
+			"name": "Budget",
+			"url": "budget/",
+			"icons": [
+				{
+					"src": "budget/icons/icon-192.png",
+					"sizes": "192x192",
+					"type": "image/png"
+				}
+			]
+		},
+		{
 			"name": "Perudo",
 			"url": "perudo/",
 			"icons": [

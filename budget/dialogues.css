@@ -1,0 +1,112 @@
+/* Fiche d'un poste et formulaires (styles propres à Budget, suite de style.css). */
+
+/* L'historique du montant, une période par ligne */
+.fiche h3 {
+	margin: 16px 0 6px;
+	font-size: 15px;
+}
+
+.historique {
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.historique button {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+	width: 100%;
+	padding: 10px 4px;
+	border: none;
+	border-bottom: 1px solid var(--bord);
+	border-radius: 0;
+	background: transparent;
+	color: inherit;
+	font-size: 14px;
+	text-align: left;
+}
+
+.historique button.actuelle {
+	font-weight: 600;
+}
+
+.historique small {
+	font-weight: 400;
+	color: var(--texte-doux);
+}
+
+.actions-fiche {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+.actions-fiche button {
+	flex: 1;
+}
+
+.actions-fiche .bouton-principal {
+	flex-basis: 100%;
+}
+
+/* Contrat d'un poste */
+.contrat p {
+	margin: 2px 0;
+}
+
+.liens-contrat {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+/* Acteurs et comptes d'un poste : des puces à cocher */
+.puces-choix {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	padding: 0;
+	border: 0;
+	margin: 12px 0 0;
+}
+
+.puces-choix legend {
+	width: 100%;
+	margin-bottom: 4px;
+	font-weight: 600;
+}
+
+.puce-choix {
+	position: relative;
+	margin: 0;
+	font-weight: 400;
+}
+
+.puce-choix input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.puce-choix span {
+	display: inline-block;
+	padding: 4px 12px;
+	border: 1px solid var(--bord);
+	border-radius: 999px;
+	background: var(--surface);
+	font-size: 14px;
+	cursor: pointer;
+}
+
+.puce-choix input:checked + span {
+	border-color: var(--accent);
+	background: var(--accent);
+	color: var(--sur-accent);
+}
+
+.puce-choix input:focus-visible + span {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
