@@ -2987,7 +2987,7 @@ main:has(#onglet-sessions) {
 	white-space: nowrap;
 }
 
-/* Étiquettes : une couleur par genre (Win or, Podium vert, TF bleu, ITM bleu-vert, Ticket violet). */
+/* Étiquettes : une couleur par genre (Win or, Podium vert, TF bleu, ITM bleu-vert, Ticket violet, Expresso ×20+ cuivre). */
 :root {
 	--etiquette-win: #8a6100;
 	--etiquette-win-fond: #f7ebc6;
@@ -2997,6 +2997,8 @@ main:has(#onglet-sessions) {
 	--etiquette-itm-fond: #dcefef;
 	--etiquette-ticket: #6a3f9a;
 	--etiquette-ticket-fond: #ece3f6;
+	--etiquette-expresso: #9a4512;
+	--etiquette-expresso-fond: #f8e2d2;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -3009,6 +3011,8 @@ main:has(#onglet-sessions) {
 		--etiquette-itm-fond: #16302f;
 		--etiquette-ticket: #c3a3e8;
 		--etiquette-ticket-fond: #2b2138;
+		--etiquette-expresso: #f0a46e;
+		--etiquette-expresso-fond: #3b2517;
 	}
 }
 
@@ -3021,6 +3025,8 @@ main:has(#onglet-sessions) {
 	--etiquette-itm-fond: #16302f;
 	--etiquette-ticket: #c3a3e8;
 	--etiquette-ticket-fond: #2b2138;
+	--etiquette-expresso: #f0a46e;
+	--etiquette-expresso-fond: #3b2517;
 }
 
 .sessions-pastilles .pastille[class*="etiquette-"] {
@@ -3051,6 +3057,11 @@ main:has(#onglet-sessions) {
 .sessions-pastilles .etiquette-ticket {
 	background: var(--etiquette-ticket-fond);
 	color: var(--etiquette-ticket);
+}
+
+.sessions-pastilles .etiquette-expresso {
+	background: var(--etiquette-expresso-fond);
+	color: var(--etiquette-expresso);
 }
 
 /* Carte du niveau ouvert : étiquettes sous les pastilles par type. */
