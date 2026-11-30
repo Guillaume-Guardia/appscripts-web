@@ -111,6 +111,15 @@
 	outline-offset: 2px;
 }
 
+/* Case Mensualisé d'une ligne annuelle */
+.case-mensualise {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin-top: 12px;
+	font-weight: 400;
+}
+
 /* Onglet Virements : ce que le calcul signale, et la case Fait de chaque virement */
 .alerte {
 	padding: 10px 14px;
