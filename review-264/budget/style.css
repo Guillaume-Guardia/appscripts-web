@@ -1,0 +1,198 @@
+/* Styles propres à Budget ; le reste est dans ../shared/base.css. */
+
+:root {
+	--accent: #2d6a4f;
+	--accent-fonce: #1f4d38;
+	--entete: #2d6a4f;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--accent: #8fd1ad;
+		--accent-fonce: #b7e4c9;
+		--sur-accent: #0f2419;
+		--entete: #1c3a2b;
+	}
+}
+
+:root[data-theme="dark"] {
+	--accent: #8fd1ad;
+	--accent-fonce: #b7e4c9;
+	--sur-accent: #0f2419;
+	--entete: #1c3a2b;
+}
+
+.onglets {
+	display: flex;
+	gap: 4px;
+	padding: 4px;
+	margin-bottom: 10px;
+	background: var(--surface-2);
+	border-radius: var(--rayon);
+}
+
+.onglets button {
+	flex: 1;
+	min-width: 0;
+	min-height: 40px;
+	padding: 0 4px;
+	border: none;
+	background: transparent;
+	color: var(--texte-doux);
+	font-weight: 600;
+	font-size: 14px;
+}
+
+.onglets button[aria-selected="true"] {
+	background: var(--surface);
+	color: var(--texte);
+	box-shadow: var(--ombre);
+}
+
+/* Postes affichés : en cours, à venir, terminés */
+.pastilles {
+	display: flex;
+	gap: 6px;
+	min-width: 0;
+	padding: 0;
+	border: 0;
+	margin: 0 0 12px;
+	overflow-x: auto;
+}
+
+.pastilles button {
+	flex-shrink: 0;
+	min-height: 34px;
+	padding: 4px 14px;
+	border: 1px solid var(--bord);
+	border-radius: 999px;
+	background: var(--surface);
+	color: var(--texte);
+	font-size: 14px;
+	white-space: nowrap;
+}
+
+.pastilles button[aria-pressed="true"] {
+	border-color: var(--accent);
+	background: var(--accent);
+	color: var(--sur-accent);
+}
+
+/* La place du bouton flottant, sous le dernier élément. */
+.liste {
+	padding-bottom: 76px;
+}
+
+.carte h3 {
+	margin: 0;
+	font-size: 16px;
+	overflow-wrap: anywhere;
+}
+
+.carte p {
+	margin: 2px 0 0;
+}
+
+.detail {
+	font-size: 14px;
+	color: var(--texte-doux);
+}
+
+.ligne-carte {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	margin-bottom: 10px;
+}
+
+.contenu-carte {
+	flex: 1;
+	min-width: 0;
+	padding: 12px 14px;
+	border: none;
+	background: transparent;
+	text-align: left;
+	color: inherit;
+}
+
+.montant {
+	padding: 0 4px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+.tuiles {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px;
+	margin-bottom: 12px;
+}
+
+.tuile {
+	padding: 12px 14px;
+}
+
+.tuile .libelle,
+.tuile .precision {
+	font-size: 13px;
+	color: var(--texte-doux);
+}
+
+.tuile .valeur {
+	font-size: 22px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Carte d'un poste : le texte à gauche, le montant à droite */
+button.ligne-carte.contenu-carte {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+
+.texte-carte {
+	flex: 1;
+	min-width: 0;
+}
+
+.montant.positif {
+	color: var(--accent);
+}
+
+.ligne-carte.a-venir,
+.ligne-carte.termine {
+	opacity: 0.75;
+}
+
+.detail.quand {
+	font-size: 13px;
+}
+
+/* Titre d'une catégorie ou d'une personne, avec son total du mois */
+.titre-groupe {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+	margin: 16px 4px 8px;
+	font-size: 15px;
+	color: var(--texte-doux);
+}
+
+/* Mois du bilan, entre ses deux flèches */
+.choix-mois {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 8px;
+}
+
+.choix-mois h2 {
+	margin: 0;
+	font-size: 17px;
+	text-transform: capitalize;
+}
+
+.choix-mois .bouton-icone {
+	font-size: 22px;
+}
