@@ -2987,11 +2987,70 @@ main:has(#onglet-sessions) {
 	white-space: nowrap;
 }
 
-.sessions-pastilles .pastille.bonne {
+/* Étiquettes : une couleur par genre (Win or, Podium vert, TF bleu, ITM bleu-vert, Ticket violet). */
+:root {
+	--etiquette-win: #8a6100;
+	--etiquette-win-fond: #f7ebc6;
+	--etiquette-tf: #2a5d9a;
+	--etiquette-tf-fond: #dde9f7;
+	--etiquette-itm: #0f5f66;
+	--etiquette-itm-fond: #dcefef;
+	--etiquette-ticket: #6a3f9a;
+	--etiquette-ticket-fond: #ece3f6;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--etiquette-win: #e8c55a;
+		--etiquette-win-fond: #3a3117;
+		--etiquette-tf: #8cb8ec;
+		--etiquette-tf-fond: #1a2a3d;
+		--etiquette-itm: #5cc2c9;
+		--etiquette-itm-fond: #16302f;
+		--etiquette-ticket: #c3a3e8;
+		--etiquette-ticket-fond: #2b2138;
+	}
+}
+
+:root[data-theme="dark"] {
+	--etiquette-win: #e8c55a;
+	--etiquette-win-fond: #3a3117;
+	--etiquette-tf: #8cb8ec;
+	--etiquette-tf-fond: #1a2a3d;
+	--etiquette-itm: #5cc2c9;
+	--etiquette-itm-fond: #16302f;
+	--etiquette-ticket: #c3a3e8;
+	--etiquette-ticket-fond: #2b2138;
+}
+
+.sessions-pastilles .pastille[class*="etiquette-"] {
 	border-color: transparent;
+	font-weight: 600;
+}
+
+.sessions-pastilles .etiquette-win {
+	background: var(--etiquette-win-fond);
+	color: var(--etiquette-win);
+}
+
+.sessions-pastilles .etiquette-podium {
 	background: var(--vert-fond);
 	color: var(--vert);
-	font-weight: 600;
+}
+
+.sessions-pastilles .etiquette-tf {
+	background: var(--etiquette-tf-fond);
+	color: var(--etiquette-tf);
+}
+
+.sessions-pastilles .etiquette-itm {
+	background: var(--etiquette-itm-fond);
+	color: var(--etiquette-itm);
+}
+
+.sessions-pastilles .etiquette-ticket {
+	background: var(--etiquette-ticket-fond);
+	color: var(--etiquette-ticket);
 }
 
 /* Carte du niveau ouvert : étiquettes sous les pastilles par type. */
