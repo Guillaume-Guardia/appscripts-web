@@ -2994,6 +2994,11 @@ main:has(#onglet-sessions) {
 	font-weight: 600;
 }
 
+/* Carte du niveau ouvert : étiquettes sous les pastilles par type. */
+.sessions-periode .sessions-pastilles + .sessions-pastilles {
+	margin-top: 6px;
+}
+
 .sessions-barres {
 	display: block;
 	width: 100%;
