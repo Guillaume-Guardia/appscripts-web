@@ -49,6 +49,18 @@
 	box-shadow: var(--ombre);
 }
 
+/* Toute la largeur d'un grand écran : les comptes (ou les personnes) en colonnes. */
+main {
+	max-width: 1280px;
+}
+
+.groupes {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+	gap: 0 20px;
+	align-items: start;
+}
+
 /* La place du bouton flottant, sous le dernier élément. */
 .liste {
 	padding-bottom: 76px;
@@ -94,7 +106,7 @@
 
 .tuiles {
 	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
 	gap: 10px;
 	margin-bottom: 12px;
 }
@@ -161,6 +173,9 @@ button.ligne-carte.contenu-carte {
 /* Mois affiché, entre ses deux flèches */
 .choix-mois {
 	display: flex;
+	max-width: 480px;
+	margin-right: auto;
+	margin-left: auto;
 	align-items: center;
 	justify-content: space-between;
 	margin-bottom: 8px;

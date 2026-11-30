@@ -1,39 +1,54 @@
 /* Fiche d'un poste et formulaires (styles propres à Budget, suite de style.css). */
 
-/* L'historique du montant, une période par ligne */
+/* Les périodes d'un poste, une par ligne */
 .fiche h3 {
 	margin: 16px 0 6px;
 	font-size: 15px;
 }
 
-.historique {
+.periodes {
 	padding: 0;
 	margin: 0;
 	list-style: none;
 }
 
-.historique button {
-	display: flex;
-	justify-content: space-between;
-	gap: 8px;
-	width: 100%;
+/* Une période : dates et montant, puis ses deux boutons */
+.periodes li {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 4px 8px;
+	align-items: center;
 	padding: 10px 4px;
-	border: none;
 	border-bottom: 1px solid var(--bord);
-	border-radius: 0;
-	background: transparent;
-	color: inherit;
 	font-size: 14px;
-	text-align: left;
 }
 
-.historique button.actuelle {
+.periodes li.actuelle {
 	font-weight: 600;
 }
 
-.historique small {
+.periodes small {
 	font-weight: 400;
 	color: var(--texte-doux);
+}
+
+.badge-mois {
+	margin-left: 6px;
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: var(--surface-2);
+}
+
+.actions-periode {
+	display: flex;
+	grid-column: 1 / -1;
+	gap: 8px;
+}
+
+.actions-periode button {
+	min-height: 32px;
+	padding: 2px 12px;
+	font-size: 13px;
 }
 
 .actions-fiche {
