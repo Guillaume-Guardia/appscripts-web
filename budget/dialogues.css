@@ -110,3 +110,42 @@
 	outline: 2px solid var(--accent);
 	outline-offset: 2px;
 }
+
+/* Case Mensualisé d'une ligne annuelle */
+.case-mensualise {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin-top: 12px;
+	font-weight: 400;
+}
+
+/* Onglet Virements : ce que le calcul signale, et la case Fait de chaque virement */
+.alerte {
+	padding: 10px 14px;
+	margin: 0 0 10px;
+	border-radius: var(--rayon);
+	background: color-mix(in srgb, var(--danger) 14%, transparent);
+	color: var(--danger);
+	font-weight: 600;
+}
+
+.virement {
+	gap: 10px;
+	padding: 12px 14px;
+	cursor: pointer;
+}
+
+.virement input {
+	width: 22px;
+	height: 22px;
+	flex-shrink: 0;
+}
+
+.virement.fait {
+	opacity: 0.6;
+}
+
+.virement.fait h3 {
+	text-decoration: line-through;
+}
