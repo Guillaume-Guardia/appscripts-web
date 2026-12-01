@@ -61,16 +61,6 @@ main {
 	margin-bottom: 10px;
 }
 
-.contenu-carte {
-	flex: 1;
-	min-width: 0;
-	padding: 12px 14px;
-	border: none;
-	background: transparent;
-	text-align: left;
-	color: inherit;
-}
-
 .montant {
 	padding: 0 4px;
 	font-weight: 600;
@@ -100,13 +90,6 @@ main {
 	font-variant-numeric: tabular-nums;
 }
 
-/* Carte d'un poste : le texte à gauche, le montant à droite */
-button.ligne-carte.contenu-carte {
-	display: flex;
-	gap: 8px;
-	align-items: center;
-}
-
 .texte-carte {
 	flex: 1;
 	min-width: 0;
@@ -116,21 +99,12 @@ button.ligne-carte.contenu-carte {
 	color: var(--accent);
 }
 
-/* Postes qui ne comptent pas dans le mois affiché, repliés sous les autres */
-.ligne-carte.hors-mois {
-	opacity: 0.75;
-}
-
 .hors-mois > summary {
 	margin: 20px 4px 4px;
 	font-size: 15px;
 	font-weight: 600;
 	color: var(--texte-doux);
 	cursor: pointer;
-}
-
-.detail.quand {
-	font-size: 13px;
 }
 
 /* Titre d'une catégorie ou d'une personne, avec son total du mois */

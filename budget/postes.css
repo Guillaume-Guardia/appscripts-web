@@ -1,0 +1,152 @@
+/* Onglets Dépenses et Revenus : un tableau par compte bancaire (deux côte à côte sur un grand
+   écran), une ligne par poste ; les filtres par fréquence au-dessus. */
+
+:root {
+	--frequence-annuel: #1d4ed8;
+	--frequence-ponctuel: #0f766e;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--frequence-annuel: #9db8f7;
+		--frequence-ponctuel: #6ee0cf;
+	}
+}
+
+:root[data-theme="dark"] {
+	--frequence-annuel: #9db8f7;
+	--frequence-ponctuel: #6ee0cf;
+}
+
+.filtres {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	padding: 0;
+	border: 0;
+	margin: 4px 0 12px;
+}
+
+.filtres button {
+	min-height: 40px;
+	padding: 0 16px;
+	border: 1px solid var(--bord);
+	border-radius: 999px;
+	background: var(--surface);
+	color: var(--texte);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.filtres button[aria-pressed="true"] {
+	border-color: var(--texte);
+	background: var(--texte);
+	color: var(--surface);
+}
+
+.tableaux {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr));
+	gap: 0 16px;
+	align-items: start;
+}
+
+.tableau-postes {
+	container-type: inline-size;
+	overflow: hidden;
+	padding: 0;
+	margin-bottom: 16px;
+}
+
+.tableau-postes .titre-groupe {
+	margin: 0;
+	padding: 12px 16px;
+	background: var(--surface-2);
+	color: var(--texte);
+}
+
+.titre-groupe .nombre {
+	font-weight: 400;
+	color: var(--texte-doux);
+}
+
+/* Téléphone : le nom et la fréquence l'un sous l'autre, le montant à droite. */
+.ligne-poste {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 6px 12px;
+	align-items: center;
+	width: 100%;
+	padding: 10px 16px;
+	border: 0;
+	border-top: 1px solid var(--bord);
+	border-radius: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+}
+
+.tableau-postes > .ligne-poste:first-child {
+	border-top: 0;
+}
+
+.ligne-poste:hover:not(:disabled) {
+	background: var(--surface-2);
+}
+
+.ligne-poste.hors-mois {
+	opacity: 0.8;
+}
+
+.ligne-poste .detail {
+	display: block;
+	font-size: 13px;
+}
+
+.nom-poste strong {
+	display: block;
+	overflow-wrap: anywhere;
+}
+
+.ligne-poste .montant {
+	grid-row: 1 / span 2;
+	grid-column: 2;
+	font-size: 16px;
+	text-align: right;
+}
+
+.jour-poste {
+	display: none;
+}
+
+@container (min-width: 520px) {
+	.ligne-poste {
+		grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 52px 100px;
+	}
+
+	.ligne-poste .montant {
+		grid-row: auto;
+		grid-column: auto;
+	}
+
+	.jour-poste {
+		display: block;
+	}
+}
+
+.pastille.frequence-mensuel,
+.pastille.frequence-autre {
+	background: var(--surface-2);
+	color: var(--texte);
+}
+
+.pastille.frequence-annuel {
+	background: color-mix(in srgb, var(--frequence-annuel) 14%, transparent);
+	color: var(--frequence-annuel);
+}
+
+.pastille.frequence-ponctuel {
+	background: color-mix(in srgb, var(--frequence-ponctuel) 14%, transparent);
+	color: var(--frequence-ponctuel);
+}
