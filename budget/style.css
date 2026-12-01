@@ -190,3 +190,34 @@ button.ligne-carte.contenu-carte {
 .choix-mois .bouton-icone {
 	font-size: 22px;
 }
+
+/* Onglet Comptes : une carte par compte, avec le choix de sa répartition */
+.carte.compte {
+	padding: 12px 14px;
+	margin-bottom: 12px;
+}
+
+.choix-repartition {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	padding: 0;
+	border: 0;
+	margin: 10px 0 4px;
+}
+
+.choix-repartition button {
+	min-height: 34px;
+	padding: 4px 14px;
+	border: 1px solid var(--bord);
+	border-radius: 999px;
+	background: var(--surface);
+	color: var(--texte);
+	font-size: 14px;
+}
+
+.choix-repartition button[aria-pressed="true"] {
+	border-color: var(--accent);
+	background: var(--accent);
+	color: var(--sur-accent);
+}
