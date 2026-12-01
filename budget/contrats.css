@@ -1,0 +1,23 @@
+/* Onglet Contrats : la carte d'un contrat (haut cliquable pour le modifier, liens, dépenses
+   liées). Elle reprend l'en-tête des cartes de comptes (comptes.css). */
+
+.carte.contrat-onglet {
+	padding: 12px 14px;
+	margin-bottom: 12px;
+}
+
+.contrat-onglet > .detail,
+.contrat-onglet > .liens-contrat {
+	margin: 2px 0 6px;
+}
+
+.depenses-contrat {
+	padding-top: 10px;
+	margin-top: 8px;
+	border-top: 1px solid var(--bord);
+}
+
+.depenses-contrat h4 {
+	margin: 0 0 6px;
+	font-size: 15px;
+}
