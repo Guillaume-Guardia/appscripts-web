@@ -1873,10 +1873,16 @@ button.live-lien {
 	stroke-width: 1;
 }
 
+/* 50 % : repère discret ; la ligne pointillée est l'équité moyenne, colorée selon sa hauteur. */
 .live-graphe .milieu {
 	stroke: var(--texte-doux);
 	stroke-width: 1;
-	stroke-dasharray: 4 4;
+	opacity: 0.45;
+}
+
+.live-graphe .moyenne {
+	stroke-width: 2;
+	stroke-dasharray: 6 4;
 }
 
 .live-graphe .axe,
@@ -1953,6 +1959,11 @@ button.live-lien {
 	stroke-dasharray: 2.5 2;
 }
 
+.live-legende .legende-moyenne {
+	stroke-width: 2;
+	stroke-dasharray: 3 2;
+}
+
 .live-legende .legende-ancien {
 	fill: var(--texte-doux);
 	opacity: 0.35;
@@ -1960,7 +1971,7 @@ button.live-lien {
 
 .live-tuiles {
 	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
+	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 8px;
 }
 
@@ -2013,6 +2024,11 @@ button.live-lien {
 @container brique (max-width: 320px) {
 	.live-tuiles {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	/* Tuile seule sur sa ligne : toute la largeur. */
+	.live-tuiles > div:last-child:nth-child(odd) {
+		grid-column: span 2;
 	}
 }
 
