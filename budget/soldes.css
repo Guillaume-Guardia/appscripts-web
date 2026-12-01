@@ -110,6 +110,10 @@
 	text-align: right;
 }
 
+.historique-soldes .bouton-lien {
+	color: var(--danger);
+}
+
 .historique-soldes th:first-child,
 .historique-soldes td:first-child {
 	text-align: left;
