@@ -139,3 +139,26 @@
 	padding: 0 0 6px;
 	font-weight: 600;
 }
+
+/* Enveloppe : ce qui a été dépensé dans l'année, ses dernières dépenses et les prochaines */
+.jauge .rempli.enveloppe {
+	background: var(--frequence-ponctuel);
+}
+
+.prises-enveloppe {
+	padding: 0;
+	margin: 6px 0 2px;
+	list-style: none;
+	font-size: 13px;
+}
+
+.prises-enveloppe li {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.prises-enveloppe li.prevue {
+	color: var(--texte-doux);
+	font-style: italic;
+}

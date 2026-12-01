@@ -184,3 +184,10 @@
 	background: color-mix(in srgb, var(--frequence-ponctuel) 14%, transparent);
 	color: var(--frequence-ponctuel);
 }
+
+/* Dépense payée par une enveloppe : hors du budget du mois, son montant en retrait */
+.montant.hors-budget {
+	color: var(--texte-doux);
+	font-weight: 400;
+	font-style: italic;
+}
