@@ -60,3 +60,13 @@
 	right: 4px;
 	background: var(--surface);
 }
+
+/* Replays d'un tournoi : sous ses captures, dans une carte de la même forme. */
+#ecran-app .replays-tournoi h3 {
+	margin: 0;
+	font-size: 0.95rem;
+}
+
+.replays-tournoi .ligne {
+	padding: 6px 0;
+}
