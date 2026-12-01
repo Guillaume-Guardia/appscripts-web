@@ -2989,7 +2989,7 @@ main:has(#onglet-sessions) {
 	white-space: nowrap;
 }
 
-/* Étiquettes : une couleur par genre (Win or, Podium vert, TF bleu, ITM bleu-vert, Ticket violet, Expresso ×20+ cuivre, Replay framboise). */
+/* Étiquettes : une couleur par genre (Win or, Podium vert, TF bleu, ITM bleu-vert, Ticket violet, Expresso ×20+ cuivre, Qualif Day 2 indigo, Replay framboise). */
 :root {
 	--etiquette-win: #8a6100;
 	--etiquette-win-fond: #f7ebc6;
@@ -3001,6 +3001,8 @@ main:has(#onglet-sessions) {
 	--etiquette-ticket-fond: #ece3f6;
 	--etiquette-expresso: #9a4512;
 	--etiquette-expresso-fond: #f8e2d2;
+	--etiquette-qualif: #3b4aa0;
+	--etiquette-qualif-fond: #e2e5f7;
 	--etiquette-replay: #9a2a5d;
 	--etiquette-replay-fond: #f7dde9;
 }
@@ -3017,6 +3019,8 @@ main:has(#onglet-sessions) {
 		--etiquette-ticket-fond: #2b2138;
 		--etiquette-expresso: #f0a46e;
 		--etiquette-expresso-fond: #3b2517;
+		--etiquette-qualif: #a3aef0;
+		--etiquette-qualif-fond: #1f2340;
 		--etiquette-replay: #ec8cb8;
 		--etiquette-replay-fond: #3d1a2a;
 	}
@@ -3033,6 +3037,8 @@ main:has(#onglet-sessions) {
 	--etiquette-ticket-fond: #2b2138;
 	--etiquette-expresso: #f0a46e;
 	--etiquette-expresso-fond: #3b2517;
+	--etiquette-qualif: #a3aef0;
+	--etiquette-qualif-fond: #1f2340;
 	--etiquette-replay: #ec8cb8;
 	--etiquette-replay-fond: #3d1a2a;
 }
@@ -3070,6 +3076,11 @@ main:has(#onglet-sessions) {
 .sessions-pastilles .etiquette-expresso {
 	background: var(--etiquette-expresso-fond);
 	color: var(--etiquette-expresso);
+}
+
+.sessions-pastilles .etiquette-qualif {
+	background: var(--etiquette-qualif-fond);
+	color: var(--etiquette-qualif);
 }
 
 .sessions-pastilles .etiquette-replay {
