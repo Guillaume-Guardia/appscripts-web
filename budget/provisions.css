@@ -1,0 +1,96 @@
+/* Bloc Provisions de l'onglet Le mois : toute la largeur, une ligne par provision ; sur téléphone,
+   le nom et la jauge l'un sous l'autre. */
+
+.bloc-mois.provisions {
+	flex-basis: 100%;
+	container-type: inline-size;
+}
+
+.bloc-mois.provisions .aide {
+	margin: 4px 0 6px;
+}
+
+.liste-provisions {
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.provision {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 6px 12px;
+	align-items: center;
+	padding: 12px 0;
+	border-top: 1px solid var(--bord);
+}
+
+.provision .detail {
+	display: block;
+	font-size: 13px;
+}
+
+.nom-provision strong {
+	overflow-wrap: anywhere;
+}
+
+.jauge-provision {
+	grid-column: 1 / -1;
+}
+
+.etat-provision {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 10px;
+}
+
+.jauge {
+	position: relative;
+	display: block;
+	height: 10px;
+	margin: 4px 0;
+	border-radius: 999px;
+	background: var(--surface-2);
+}
+
+.jauge .rempli {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	border-radius: 999px;
+	background: var(--accent);
+}
+
+.jauge .rempli.en-retard {
+	background: var(--danger);
+}
+
+.jauge .attendu {
+	position: absolute;
+	top: -4px;
+	bottom: -4px;
+	width: 2px;
+	margin-left: -1px;
+	background: var(--texte);
+}
+
+@container (min-width: 720px) {
+	.provision {
+		grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 110px minmax(
+				0,
+				1.4fr
+			) minmax(0, 1.1fr);
+	}
+
+	.jauge-provision,
+	.etat-provision {
+		grid-column: auto;
+	}
+
+	.provision .montant {
+		text-align: right;
+	}
+}
