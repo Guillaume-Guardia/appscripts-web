@@ -1,0 +1,46 @@
+/* Formulaire d'un objet : « Acheté aujourd'hui », date, prix et facture repliés ; sortie. */
+
+.ligne-interrupteur {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	margin: 12px 0 4px;
+	font-weight: 600;
+}
+
+.ligne-interrupteur .interrupteur {
+	margin-right: 0;
+}
+
+.details-achat {
+	margin-top: 12px;
+	padding: 4px 12px 10px;
+	border: 1px solid var(--bord);
+	border-radius: 12px;
+}
+
+.details-achat summary {
+	padding: 6px 0;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.badge-sortie {
+	display: inline-block;
+	padding: 1px 8px;
+	border-radius: 999px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--sur-accent);
+	background: var(--accent);
+}
+
+.details-achat.achat-du-jour {
+	padding: 0;
+	border: none;
+}
+
+.details-achat.achat-du-jour > summary {
+	display: none;
+}
