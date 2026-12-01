@@ -1,0 +1,81 @@
+/* Onglet Revenus : les bulletins de salaire, un tableau par personne (sous les revenus), et la
+   fenêtre d'ajout d'un bulletin. Le titre repliable vient de postes.css (.tableau-postes). */
+
+.bulletins-salaire {
+	margin-top: 24px;
+}
+
+.bulletins-salaire > h2 {
+	margin: 0 0 8px;
+	font-size: 18px;
+}
+
+.tableau-bulletins table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 14px;
+}
+
+.tableau-bulletins th,
+.tableau-bulletins td {
+	padding: 8px 10px;
+	border-top: 1px solid var(--bord);
+	text-align: left;
+	vertical-align: middle;
+}
+
+.tableau-bulletins th {
+	color: var(--texte-doux);
+	font-weight: 600;
+	font-size: 13px;
+}
+
+.tableau-bulletins .montant {
+	text-align: right;
+	white-space: nowrap;
+}
+
+.tableau-bulletins td:nth-child(2) {
+	overflow-wrap: anywhere;
+}
+
+.tableau-bulletins input[type="checkbox"] {
+	width: 20px;
+	height: 20px;
+}
+
+.ajout-bulletin {
+	display: block;
+	width: calc(100% - 32px);
+	margin: 8px 16px 12px;
+}
+
+.choix-bulletin {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+.choix-bulletin span {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	font-weight: 600;
+	font-size: 14px;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.choix-bulletin .bouton-icone {
+	border: 1px solid var(--bord);
+	border-radius: 50%;
+	background: var(--surface);
+}
+
+.case-validee {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 12px;
+}
