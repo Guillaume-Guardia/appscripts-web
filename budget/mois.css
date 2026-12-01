@@ -1,0 +1,142 @@
+/* Onglet Le mois : les totaux, puis les virements à faire et les comptes bancaires, côte à côte
+   sur un grand écran. */
+
+.tuile.forte {
+	border-color: var(--entete);
+	background: var(--entete);
+	color: #fff;
+}
+
+.tuile.forte .libelle {
+	color: inherit;
+	opacity: 0.85;
+}
+
+.blocs-mois {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	align-items: flex-start;
+}
+
+.bloc-mois {
+	flex: 1 1 320px;
+	min-width: 0;
+	padding: 14px 16px;
+}
+
+.bloc-mois.large {
+	flex: 2 1 520px;
+}
+
+.bloc-mois h2 {
+	margin: 0;
+	font-size: 17px;
+}
+
+.entete-bloc {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 8px;
+}
+
+.titre-payeur {
+	display: flex;
+	justify-content: space-between;
+	margin: 14px 0 2px;
+	font-size: 13px;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--texte-doux);
+}
+
+.a-faire {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 48px;
+	border-top: 1px solid var(--bord);
+	cursor: pointer;
+}
+
+.a-faire input {
+	width: 22px;
+	height: 22px;
+	flex-shrink: 0;
+}
+
+.a-faire.fait {
+	opacity: 0.6;
+}
+
+.a-faire.fait .texte-carte {
+	text-decoration: line-through;
+}
+
+.defilement {
+	overflow-x: auto;
+}
+
+.table-comptes {
+	width: 100%;
+	min-width: 480px;
+	margin-top: 6px;
+	border-collapse: collapse;
+	font-variant-numeric: tabular-nums;
+}
+
+.table-comptes th,
+.table-comptes td {
+	padding: 10px 6px;
+	border-top: 1px solid var(--bord);
+	text-align: right;
+	white-space: nowrap;
+}
+
+.table-comptes thead th {
+	border-top: 0;
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--texte-doux);
+}
+
+.table-comptes th:first-child,
+.table-comptes th:last-child,
+.table-comptes td:last-child {
+	text-align: left;
+}
+
+.table-comptes tbody th {
+	font-weight: 600;
+	white-space: normal;
+}
+
+.table-comptes tbody th .detail {
+	display: block;
+	font-size: 13px;
+	font-weight: 400;
+}
+
+.table-comptes .reste {
+	font-weight: 700;
+}
+
+.pastille {
+	display: inline-block;
+	padding: 3px 10px;
+	border-radius: 999px;
+	font-size: 13px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.pastille.couvert {
+	background: color-mix(in srgb, var(--accent) 16%, transparent);
+	color: var(--accent-fonce);
+}
+
+.pastille.manque {
+	background: color-mix(in srgb, var(--danger) 14%, transparent);
+	color: var(--danger);
+}

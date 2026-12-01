@@ -22,33 +22,6 @@
 	--entete: #1c3a2b;
 }
 
-.onglets {
-	display: flex;
-	gap: 4px;
-	padding: 4px;
-	margin-bottom: 10px;
-	background: var(--surface-2);
-	border-radius: var(--rayon);
-}
-
-.onglets button {
-	flex: 1;
-	min-width: 0;
-	min-height: 40px;
-	padding: 0 4px;
-	border: none;
-	background: transparent;
-	color: var(--texte-doux);
-	font-weight: 600;
-	font-size: 14px;
-}
-
-.onglets button[aria-selected="true"] {
-	background: var(--surface);
-	color: var(--texte);
-	box-shadow: var(--ombre);
-}
-
 /* Toute la largeur d'un grand écran : les comptes (ou les personnes) en colonnes. */
 main {
 	max-width: 1280px;
