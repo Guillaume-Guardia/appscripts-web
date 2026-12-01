@@ -1,0 +1,164 @@
+/* Graphe des provisions sur 12 mois (bloc Provisions) et fenêtre « Comment combler ? ». */
+
+.graphe-provisions {
+	margin: 8px 0 12px;
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+}
+
+.barres-provisions,
+.mois-provisions {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: 6px;
+}
+
+.barres-provisions {
+	position: relative;
+	height: 160px;
+	align-items: end;
+	border-bottom: 1px solid var(--bord);
+}
+
+.colonne-provision {
+	display: flex;
+	height: 100%;
+	flex-direction: column;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 2px;
+}
+
+.barre-provision,
+.manque-provision {
+	width: 100%;
+	max-width: 40px;
+}
+
+.barre-provision {
+	border-radius: 4px 4px 0 0;
+	background: var(--accent);
+	opacity: 0.75;
+}
+
+.barre-provision.affiche,
+.colonne-provision.survolee .barre-provision {
+	opacity: 1;
+}
+
+.manque-provision {
+	box-sizing: border-box;
+	border: 1px solid var(--danger);
+	border-radius: 4px;
+	background: repeating-linear-gradient(
+		135deg,
+		var(--danger) 0 3px,
+		transparent 3px 6px
+	);
+}
+
+.mois-provisions > div {
+	display: flex;
+	min-width: 0;
+	flex-direction: column;
+	align-items: center;
+	gap: 2px;
+	padding-top: 4px;
+	color: var(--texte-doux);
+}
+
+.mois-provisions .affiche {
+	font-weight: 700;
+	color: var(--texte);
+}
+
+.puce-echeance {
+	padding: 0 5px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--accent) 14%, transparent);
+	color: var(--accent-fonce);
+	font-size: 11px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.puce-echeance.en-retard {
+	background: color-mix(in srgb, var(--danger) 14%, transparent);
+	color: var(--danger);
+}
+
+.bouton-lien {
+	min-height: 32px;
+	padding: 0 4px;
+	border: 0;
+	background: transparent;
+	color: var(--accent-fonce);
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: underline;
+}
+
+/* Fenêtre « Comment combler ? » : les trois choix, puis ce que donne le choix jusqu'à l'échéance */
+.choix-comblement {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 0;
+	border: 0;
+	margin: 8px 0;
+}
+
+.choix-comblement legend {
+	padding: 0 0 6px;
+	font-weight: 700;
+}
+
+.choix-comblement label {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	padding: 10px 12px;
+	border: 1px solid var(--bord);
+	border-radius: var(--rayon);
+	cursor: pointer;
+}
+
+.choix-comblement label.choisi {
+	border: 2px solid var(--accent);
+}
+
+.choix-comblement .detail {
+	display: block;
+	font-size: 13px;
+}
+
+.projection {
+	display: flex;
+	height: 120px;
+	align-items: flex-end;
+	gap: 6px;
+	padding-top: 4px;
+	border-top: 1px dashed var(--texte);
+	margin-top: 12px;
+	font-size: 11px;
+}
+
+.colonne-projection {
+	display: flex;
+	height: 100%;
+	flex: 1;
+	flex-direction: column;
+	justify-content: flex-end;
+	align-items: center;
+}
+
+.barre-projection {
+	width: 100%;
+	max-width: 36px;
+	border-radius: 4px 4px 0 0;
+	background: var(--accent);
+}
+
+.barre-projection.en-retard {
+	background: var(--danger);
+}
