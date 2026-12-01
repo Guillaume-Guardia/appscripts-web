@@ -94,3 +94,48 @@
 		text-align: right;
 	}
 }
+
+/* Provisions rangées par type, chacune avec son titre et une phrase d'aide */
+.type-provisions h3 {
+	margin: 14px 0 0;
+	font-size: 15px;
+}
+
+.type-provisions .aide {
+	margin: 2px 0 4px;
+}
+
+/* Étalée : ce qui sera de côté à la fin de ce mois et des 11 suivants, les mois de paiement en clair */
+.bande-provision {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: 2px;
+	height: 32px;
+	align-items: end;
+	margin: 4px 0;
+}
+
+.bande-provision > span {
+	min-height: 2px;
+	border-radius: 2px 2px 0 0;
+	background: var(--accent);
+}
+
+.bande-provision > span.paye {
+	background: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.bande-provision > span.affiche {
+	outline: 2px solid var(--texte);
+	outline-offset: 1px;
+}
+
+/* Type de provision, dans la fenêtre d'une dépense annuelle mensualisée */
+.choix-provision {
+	margin: 12px 0 0;
+}
+
+.choix-provision legend {
+	padding: 0 0 6px;
+	font-weight: 600;
+}
