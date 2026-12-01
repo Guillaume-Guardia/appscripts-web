@@ -357,7 +357,7 @@ button.filtres-effacer {
 	gap: 12px;
 }
 
-/* Replays : lien vers le replayer Winamax, puis crayon et croix rouge, à droite de la date. */
+/* Replays d'un tournoi : lien vers le replayer Winamax, puis crayon et croix rouge, à droite de l'heure. */
 .lien-replay {
 	color: var(--accent);
 	font-weight: 600;
@@ -408,20 +408,6 @@ button.filtres-effacer {
 /* Replay pas encore enregistré. */
 .ligne.provisoire {
 	opacity: 0.6;
-}
-
-/* La place du bouton flottant, sous le dernier replay. */
-/* Replays sans date : bouton qui lit leurs dates sur Winamax, et son résultat. */
-.replays-dates {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 8px 12px;
-	margin-bottom: 10px;
-}
-
-.replays {
-	padding-bottom: 76px;
 }
 
 .liste .vide {
