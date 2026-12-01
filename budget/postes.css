@@ -1,5 +1,5 @@
-/* Onglets Dépenses et Revenus : un tableau par compte bancaire (deux côte à côte sur un grand
-   écran), une ligne par poste ; les filtres par fréquence au-dessus. */
+/* Onglets Dépenses et Revenus : un tableau par compte bancaire, les uns sous les autres, chacun
+   repliable, une ligne par poste ; les filtres par fréquence au-dessus. */
 
 :root {
 	--frequence-annuel: #1d4ed8;
@@ -45,10 +45,8 @@
 }
 
 .tableaux {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr));
-	gap: 0 16px;
-	align-items: start;
+	display: flex;
+	flex-direction: column;
 }
 
 .tableau-postes {
@@ -63,6 +61,42 @@
 	padding: 12px 16px;
 	background: var(--surface-2);
 	color: var(--texte);
+}
+
+/* Titre d'un compte : un clic le replie ou le déplie, le chevron tourne. */
+.tableau-postes > summary {
+	list-style: none;
+	cursor: pointer;
+}
+
+.tableau-postes > summary::-webkit-details-marker {
+	display: none;
+}
+
+.tableau-postes .titre-groupe > span:first-child {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.chevron {
+	width: 18px;
+	height: 18px;
+	flex-shrink: 0;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	transition: transform 0.15s;
+}
+
+.tableau-postes[open] .chevron {
+	transform: rotate(90deg);
+}
+
+.tableau-postes > summary:hover .titre-groupe {
+	background: color-mix(in srgb, var(--texte) 6%, var(--surface-2));
 }
 
 .titre-groupe .nombre {
