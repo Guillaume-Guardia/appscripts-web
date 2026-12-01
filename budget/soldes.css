@@ -1,0 +1,155 @@
+/* Onglet Comptes : les comptes les uns sous les autres, et le solde réel de chacun (noté, attendu,
+   provisions, disponible), son solde estimé sur 12 mois et les soldes notés ; fenêtre « Noter le
+   solde ». */
+
+.comptes {
+	display: flex;
+	flex-direction: column;
+}
+
+.solde-compte {
+	padding-top: 10px;
+	margin-top: 10px;
+	border-top: 1px solid var(--bord);
+}
+
+.solde-compte h4 {
+	margin: 4px 0 6px;
+	font-size: 15px;
+}
+
+.vide-solde {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+}
+
+.tuile .precision.ecart {
+	color: var(--danger);
+	font-weight: 600;
+}
+
+.graphe-soldes {
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+}
+
+.barres-soldes,
+.mois-soldes {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: 6px;
+}
+
+.barres-soldes {
+	position: relative;
+	height: 160px;
+	align-items: end;
+	border-bottom: 1px solid var(--bord);
+}
+
+.colonne-solde {
+	display: flex;
+	height: 100%;
+	flex-direction: column-reverse;
+	align-items: center;
+}
+
+.part-provisions,
+.part-disponible {
+	width: 100%;
+	max-width: 40px;
+}
+
+.part-disponible {
+	border-radius: 4px 4px 0 0;
+	background: var(--accent);
+}
+
+.part-disponible.negatif {
+	background: var(--danger);
+}
+
+.part-provisions {
+	background: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.colonne-solde.survolee .part-disponible {
+	outline: 2px solid var(--texte);
+}
+
+.mois-soldes span {
+	padding-top: 4px;
+	text-align: center;
+	color: var(--texte-doux);
+}
+
+.historique-soldes {
+	margin: 8px 0;
+}
+
+.historique-soldes > summary {
+	padding: 6px 0;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.historique-soldes table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 14px;
+	font-variant-numeric: tabular-nums;
+}
+
+.historique-soldes th,
+.historique-soldes td {
+	padding: 6px 4px;
+	border-top: 1px solid var(--bord);
+	text-align: right;
+}
+
+.historique-soldes th:first-child,
+.historique-soldes td:first-child {
+	text-align: left;
+}
+
+/* Fenêtre « Noter le solde » : le verdict, puis le calcul de l'attendu */
+.verdict-solde {
+	padding: 10px 12px;
+	border-radius: var(--rayon);
+	font-weight: 600;
+}
+
+.verdict-solde.conforme {
+	background: color-mix(in srgb, var(--accent) 14%, transparent);
+	color: var(--accent-fonce);
+}
+
+.verdict-solde.ecart {
+	background: color-mix(in srgb, var(--danger) 14%, transparent);
+	color: var(--danger);
+}
+
+.calcul-solde {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 4px 12px;
+	padding: 10px 12px;
+	margin: 8px 0 0;
+	border-radius: var(--rayon);
+	background: var(--surface-2);
+	font-size: 14px;
+	font-variant-numeric: tabular-nums;
+}
+
+.calcul-solde dd {
+	margin: 0;
+	text-align: right;
+}
+
+.calcul-solde dt:last-of-type,
+.calcul-solde dd:last-of-type {
+	font-weight: 700;
+}
