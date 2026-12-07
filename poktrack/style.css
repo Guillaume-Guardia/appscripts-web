@@ -2989,7 +2989,7 @@ main:has(#onglet-sessions) {
 	white-space: nowrap;
 }
 
-/* Étiquettes : une couleur par genre (Win or, Podium vert, TF bleu, ITM bleu-vert, Ticket violet, Expresso ×20+ cuivre, Qualif Day 2 indigo, Replay framboise). */
+/* Étiquettes : une couleur par genre (Win or, Podium vert, TF bleu, ITM bleu-vert, Ticket violet, Expresso ×20+ cuivre, Qualif Day 2 indigo, Replay framboise, Suckout olive ; Bad beat rouge, plus bas). */
 :root {
 	--etiquette-win: #8a6100;
 	--etiquette-win-fond: #f7ebc6;
@@ -3005,6 +3005,8 @@ main:has(#onglet-sessions) {
 	--etiquette-qualif-fond: #e2e5f7;
 	--etiquette-replay: #9a2a5d;
 	--etiquette-replay-fond: #f7dde9;
+	--etiquette-suckout: #5a6a0c;
+	--etiquette-suckout-fond: #ecf2cf;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -3023,6 +3025,8 @@ main:has(#onglet-sessions) {
 		--etiquette-qualif-fond: #1f2340;
 		--etiquette-replay: #ec8cb8;
 		--etiquette-replay-fond: #3d1a2a;
+		--etiquette-suckout: #c3d46a;
+		--etiquette-suckout-fond: #2b3114;
 	}
 }
 
@@ -3041,6 +3045,8 @@ main:has(#onglet-sessions) {
 	--etiquette-qualif-fond: #1f2340;
 	--etiquette-replay: #ec8cb8;
 	--etiquette-replay-fond: #3d1a2a;
+	--etiquette-suckout: #c3d46a;
+	--etiquette-suckout-fond: #2b3114;
 }
 
 .sessions-pastilles .pastille[class*="etiquette-"] {
@@ -3088,7 +3094,7 @@ main:has(#onglet-sessions) {
 	color: var(--etiquette-replay);
 }
 
-/* All-in de la fiche d'un tournoi : le résultat, puis son étiquette Bad beat (rouge) ou Suckout (vert). */
+/* All-in de la fiche d'un tournoi : le résultat, puis son étiquette Bad beat (rouge) ou Suckout (olive). */
 .sessions-allin-resultat {
 	display: inline-flex;
 	flex-wrap: wrap;
@@ -3102,8 +3108,8 @@ main:has(#onglet-sessions) {
 }
 
 .sessions-pastilles .etiquette-suckout {
-	background: var(--vert-fond);
-	color: var(--vert);
+	background: var(--etiquette-suckout-fond);
+	color: var(--etiquette-suckout);
 }
 
 /* Carte du niveau ouvert : étiquettes sous les pastilles par type. */
