@@ -2129,7 +2129,96 @@ button.live-lien {
 }
 
 .live-mains-vues {
-	grid-template-columns: repeat(2, minmax(0, 1fr));
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Carte Mains reçues compacte : total sur la ligne du titre, une ligne de tuiles, vues plus basses. */
+.live-mains-haut {
+	align-items: baseline;
+}
+
+.live-mains-total {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 8px;
+	margin: 0;
+}
+
+.live-mains-total strong {
+	font-size: 1.15rem;
+}
+
+.live-mains-tuiles {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 6px;
+}
+
+.live-mains-tuiles > div {
+	gap: 0;
+	padding: 6px 10px;
+}
+
+.live-mains-tuiles strong {
+	font-size: 15px;
+}
+
+.live-mains-vues button {
+	min-height: 32px;
+}
+
+/* Vue Récap : trois listes côte à côte, une ligne par main de départ. */
+.recap-live {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+}
+
+#ecran-app .recap-live-liste h3 {
+	margin: 0 0 4px;
+	color: var(--texte-doux);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.recap-live-liste h3 span {
+	font-weight: 400;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.recap-live-liste ol {
+	display: grid;
+	gap: 2px;
+	margin: 0;
+	padding: 0;
+	font-size: 13px;
+	font-variant-numeric: tabular-nums;
+	list-style: none;
+}
+
+.recap-live-liste li {
+	display: grid;
+	grid-template-columns: 2.6em 1fr auto;
+	align-items: baseline;
+	gap: 8px;
+}
+
+.recap-live-liste li .aide {
+	font-size: 13px;
+}
+
+@container brique (max-width: 460px) {
+	.live-mains-tuiles {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.recap-live {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 10px;
+	}
 }
 
 .live-mains-zone {
@@ -2322,6 +2411,36 @@ button.live-lien {
 	display: flex;
 	flex-direction: column;
 	gap: 14px;
+}
+
+/* Bloc Mains reçues du détail d'une période. */
+.recap-mains {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.recap-mains-classements {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+	gap: 12px;
+}
+
+.recap-mains-classement {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+
+#ecran-app .recap-mains-classement h4 {
+	margin: 0;
+	font-size: 14px;
+}
+
+.recap-mains .live-tuiles .sessions-lien {
+	padding: 0;
+	text-align: left;
 }
 
 .live-mains-bloc {
