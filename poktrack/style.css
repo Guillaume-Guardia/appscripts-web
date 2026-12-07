@@ -3088,6 +3088,24 @@ main:has(#onglet-sessions) {
 	color: var(--etiquette-replay);
 }
 
+/* All-in de la fiche d'un tournoi : le résultat, puis son étiquette Bad beat (rouge) ou Suckout (vert). */
+.sessions-allin-resultat {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+.sessions-pastilles .etiquette-badbeat {
+	background: color-mix(in srgb, var(--danger) 14%, var(--surface));
+	color: var(--danger);
+}
+
+.sessions-pastilles .etiquette-suckout {
+	background: var(--vert-fond);
+	color: var(--vert);
+}
+
 /* Carte du niveau ouvert : étiquettes sous les pastilles par type. */
 .sessions-periode .sessions-pastilles + .sessions-pastilles {
 	margin-top: 6px;
