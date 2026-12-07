@@ -1,0 +1,100 @@
+/* Styles propres à Drive ; le reste est dans ../shared/base.css. */
+
+:root {
+	--accent: #1f6f6a;
+	--accent-fonce: #164f4b;
+	--entete: #1f6f6a;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--accent: #7fd1c8;
+		--accent-fonce: #a8e2db;
+		--sur-accent: #0b2422;
+		--entete: #164a46;
+	}
+}
+
+:root[data-theme="dark"] {
+	--accent: #7fd1c8;
+	--accent-fonce: #a8e2db;
+	--sur-accent: #0b2422;
+	--entete: #164a46;
+}
+
+/* Dépôt : scanner en grand, choix d'un fichier en dessous */
+.depot {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+.depot button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 48px;
+}
+
+.depot .bouton-principal {
+	min-height: 64px;
+	font-size: 17px;
+}
+
+.depot svg {
+	width: 24px;
+	height: 24px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linejoin: round;
+}
+
+/* Documents à décider : une carte cliquable par document */
+.document {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 4px;
+	width: 100%;
+	margin-bottom: 8px;
+	padding: 12px 14px;
+	color: var(--texte);
+	text-align: left;
+}
+
+.document .proposition,
+.document .dossier {
+	font-size: 14px;
+	color: var(--texte-doux);
+}
+
+.document .dossier {
+	font-style: italic;
+}
+
+/* Aperçu du document dans le formulaire de décision */
+.apercu {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 120px;
+	max-height: 40vh;
+	margin-bottom: 8px;
+	overflow: hidden;
+	background: var(--surface-2);
+	border-radius: var(--rayon);
+	color: var(--texte-doux);
+}
+
+.apercu img {
+	max-width: 100%;
+	max-height: 40vh;
+	object-fit: contain;
+}
+
+.nom-prevu {
+	word-break: break-all;
+}

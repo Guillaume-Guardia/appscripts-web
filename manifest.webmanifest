@@ -144,6 +144,17 @@
 			]
 		},
 		{
+			"name": "Drive",
+			"url": "drive/",
+			"icons": [
+				{
+					"src": "drive/icons/icon-192.png",
+					"sizes": "192x192",
+					"type": "image/png"
+				}
+			]
+		},
+		{
 			"name": "Budget",
 			"url": "budget/",
 			"icons": [
