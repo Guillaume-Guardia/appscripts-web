@@ -126,3 +126,19 @@
 	white-space: pre-wrap;
 	overflow-wrap: anywhere;
 }
+
+/* Caractéristiques d'une entreprise (définition, création…) : libellé au-dessus de la valeur. */
+.caracteristiques-entreprise {
+	margin: 0 0 0.75rem;
+}
+
+.caracteristiques-entreprise dt {
+	font-size: 0.8rem;
+	color: var(--texte-doux);
+}
+
+.caracteristiques-entreprise dd {
+	margin: 0 0 0.5rem;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}

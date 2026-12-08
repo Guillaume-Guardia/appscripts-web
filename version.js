@@ -1,4 +1,4 @@
 // Généré par scripts/publier-web.mjs : version de l'app, affichée dans le menu.
-self.VERSION_APP = "1.145.0";
-self.EMPREINTE_APP = "34077cc8c86e";
+self.VERSION_APP = "1.146.0";
+self.EMPREINTE_APP = "866dbdcef8d1";
 self.FICHIERS_APP = ["./","app.js","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/icon.svg","index.html","manifest.webmanifest","version.js","shared/base.css","shared/config.js","shared/vendor/qrcode.min.js"];
