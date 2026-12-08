@@ -102,3 +102,27 @@
 .ligne-brique.inactive {
 	opacity: 0.7;
 }
+
+/* Préparation des entretiens : une partie de la présentation se déplie, le texte garde ses lignes */
+.partie-preparation {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.element-preparation {
+	border: 1px solid var(--bord);
+	border-radius: 10px;
+	padding: 8px 12px;
+}
+
+.element-preparation summary {
+	min-height: 32px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.texte-preparation {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
