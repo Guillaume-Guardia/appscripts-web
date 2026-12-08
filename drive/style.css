@@ -98,3 +98,38 @@
 .nom-prevu {
 	word-break: break-all;
 }
+
+/* Réglage du rangement automatique : un choix par carte */
+.choix-rangement {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 0;
+	margin: 0 0 8px;
+	border: 0;
+}
+
+.choix-rangement legend {
+	padding: 0 0 6px;
+	font-weight: 700;
+}
+
+.choix-rangement label {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	padding: 10px 12px;
+	border: 1px solid var(--bord);
+	border-radius: var(--rayon);
+	cursor: pointer;
+}
+
+.choix-rangement label.choisi {
+	border: 2px solid var(--accent);
+}
+
+.choix-rangement .detail {
+	display: block;
+	font-size: 13px;
+	color: var(--texte-doux);
+}
