@@ -1,20 +1,23 @@
 :root {
 	color-scheme: light;
-	--fond: #f7f2ea;
-	--surface: #fffdf9;
-	--surface-2: #f1eadf;
-	--texte: #2a1f1a;
-	--texte-doux: #6f625a;
-	--bord: #e3d8ca;
-	--rouge: #a8201a;
-	--rouge-fonce: #861812;
+	/* Contrastes (issue #422) : texte ≥ 4,5:1, contour des cartes ≥ 3:1, en clair comme en sombre */
+	--fond: #e8ddcc;
+	--surface: #ffffff;
+	--surface-2: #efe7db;
+	--texte: #1e1511;
+	--texte-doux: #54473e;
+	--bord: #93806b;
+	--rouge: #9c1c16;
+	--rouge-fonce: #7e1510;
 	--sur-rouge: #ffffff;
-	--entete: #a8201a;
+	--entete: #9c1c16;
 	--sur-entete: #ffffff;
-	--vert: #1f6b45;
-	--vert-fond: #e3f1e8;
-	--or: #a8741a;
-	--or-fond: #f7ecd7;
+	--vert: #17603c;
+	--vert-fond: #dceee3;
+	--sur-vert: #ffffff;
+	--or: #7d520a;
+	--or-fond: #f6e9cf;
+	--sur-or: #ffffff;
 	--danger: #b3261e;
 	--ombre: 0 1px 2px rgb(42 31 26 / 0.06), 0 4px 16px rgb(42 31 26 / 0.06);
 	--rayon: 14px;
@@ -27,21 +30,23 @@
 @media (prefers-color-scheme: dark) {
 	:root:not([data-theme="light"]) {
 		color-scheme: dark;
-		--fond: #1a1412;
-		--surface: #251d1a;
-		--surface-2: #2f2623;
-		--texte: #f3ebe4;
-		--texte-doux: #b3a69c;
-		--bord: #3d322d;
-		--rouge: #e0574f;
-		--rouge-fonce: #f07a72;
-		--sur-rouge: #1a1412;
-		--entete: #6e1a15;
-		--sur-entete: #f3ebe4;
-		--vert: #7fcf9f;
-		--vert-fond: #1e3328;
-		--or: #e3b45f;
-		--or-fond: #3a2e1b;
+		--fond: #0e0a09;
+		--surface: #2b2320;
+		--surface-2: #3a302c;
+		--texte: #faf5f0;
+		--texte-doux: #ccc0b6;
+		--bord: #867369;
+		--rouge: #f2756d;
+		--rouge-fonce: #f6958e;
+		--sur-rouge: #140e0c;
+		--entete: #86201a;
+		--sur-entete: #ffffff;
+		--vert: #8fdcae;
+		--vert-fond: #1d3528;
+		--sur-vert: #120c0a;
+		--or: #efc475;
+		--or-fond: #3d301b;
+		--sur-or: #120c0a;
 		--danger: #f2827a;
 		--ombre: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
 	}
@@ -49,21 +54,23 @@
 
 :root[data-theme="dark"] {
 	color-scheme: dark;
-	--fond: #1a1412;
-	--surface: #251d1a;
-	--surface-2: #2f2623;
-	--texte: #f3ebe4;
-	--texte-doux: #b3a69c;
-	--bord: #3d322d;
-	--rouge: #e0574f;
-	--rouge-fonce: #f07a72;
-	--sur-rouge: #1a1412;
-	--entete: #6e1a15;
-	--sur-entete: #f3ebe4;
-	--vert: #7fcf9f;
-	--vert-fond: #1e3328;
-	--or: #e3b45f;
-	--or-fond: #3a2e1b;
+	--fond: #0e0a09;
+	--surface: #2b2320;
+	--surface-2: #3a302c;
+	--texte: #faf5f0;
+	--texte-doux: #ccc0b6;
+	--bord: #867369;
+	--rouge: #f2756d;
+	--rouge-fonce: #f6958e;
+	--sur-rouge: #140e0c;
+	--entete: #86201a;
+	--sur-entete: #ffffff;
+	--vert: #8fdcae;
+	--vert-fond: #1d3528;
+	--sur-vert: #120c0a;
+	--or: #efc475;
+	--or-fond: #3d301b;
+	--sur-or: #120c0a;
 	--danger: #f2827a;
 	--ombre: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
 }
@@ -363,7 +370,6 @@ button:focus-visible {
 }
 .entete-sur {
 	font-size: 0.8rem;
-	opacity: 0.85;
 	letter-spacing: 0.04em;
 	text-transform: uppercase;
 }
@@ -549,7 +555,7 @@ button.menu-carte::after {
 	font-size: 0.85rem;
 	background: transparent;
 	color: var(--sur-entete);
-	border-color: color-mix(in srgb, var(--sur-entete) 55%, transparent);
+	border-color: color-mix(in srgb, var(--sur-entete) 80%, transparent);
 }
 .puces.puces-entete button[aria-pressed="true"] {
 	background: var(--sur-entete);
@@ -617,9 +623,16 @@ button.menu-carte::after {
 	opacity: 0.75;
 	border-style: dashed;
 }
-/* Disponibles : cadeau déjà réservé, gardé dans la liste mais grisé */
+/* Disponibles : cadeau déjà réservé, gardé dans la liste mais hachuré (pas d'opacité : le texte
+   resterait sous 4,5:1) */
 .carte.grise {
-	opacity: 0.55;
+	background: repeating-linear-gradient(
+		135deg,
+		var(--surface-2) 0 7px,
+		var(--surface) 7px 14px
+	);
+	color: var(--texte-doux);
+	border-style: dashed;
 	box-shadow: none;
 }
 .carte.grise img {
@@ -648,11 +661,11 @@ button.menu-carte::after {
 }
 .carte-titre {
 	flex: 1;
-	font-weight: 650;
+	font-weight: 700;
 	overflow-wrap: anywhere;
 }
 .carte-prix {
-	font-weight: 650;
+	font-weight: 700;
 	white-space: nowrap;
 }
 .carte-description {
@@ -836,25 +849,26 @@ button.menu-carte::after {
 	padding: 3px 10px;
 	border-radius: 999px;
 }
+/* Étiquettes d'état pleines, envie en contour */
 .badge.libre {
-	background: var(--vert-fond);
-	color: var(--vert);
+	background: var(--vert);
+	color: var(--sur-vert);
 }
 .badge.pris {
 	background: var(--surface-2);
 	color: var(--texte-doux);
 }
 .badge.moi {
-	background: var(--or-fond);
-	color: var(--or);
+	background: var(--or);
+	color: var(--sur-or);
 }
 .badge.achete {
 	background: var(--vert-fond);
 	color: var(--vert);
 }
 .badge.envie-1 {
-	background: var(--or-fond);
 	color: var(--or);
+	box-shadow: inset 0 0 0 1.5px var(--or);
 }
 .badge.envie-2 {
 	background: var(--surface-2);
@@ -946,6 +960,7 @@ button.menu-carte::after {
 	justify-content: center;
 	gap: 2px;
 	border: 0;
+	border-top: 3px solid transparent;
 	background: none;
 	color: var(--texte-doux);
 	font: inherit;
@@ -955,6 +970,7 @@ button.menu-carte::after {
 }
 .onglets button[aria-current="page"] {
 	color: var(--rouge);
+	border-top-color: var(--rouge);
 }
 .pastille {
 	position: absolute;
