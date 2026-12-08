@@ -133,3 +133,70 @@
 	font-size: 13px;
 	color: var(--texte-doux);
 }
+
+/* Choix du dossier : dossier choisi, puis arborescence ou recherche */
+.choix-dossier {
+	margin-bottom: 8px;
+}
+
+.dossier-choisi {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	min-height: 44px;
+	text-align: left;
+	word-break: break-word;
+}
+
+.panneau-dossiers {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin-top: 8px;
+	padding: 8px;
+	border: 1px solid var(--bord);
+	border-radius: var(--rayon);
+}
+
+.fil-dossiers {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.fil-dossiers strong {
+	flex: 1;
+	min-width: 0;
+	word-break: break-word;
+}
+
+.liste-dossiers {
+	max-height: 40vh;
+	overflow-y: auto;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.liste-dossiers li {
+	display: flex;
+	gap: 4px;
+	margin-bottom: 4px;
+}
+
+.liste-dossiers li > button:first-child {
+	flex: 1;
+	min-height: 44px;
+	text-align: left;
+	word-break: break-word;
+}
+
+.liste-dossiers li.choisi > button:first-child {
+	border: 2px solid var(--accent);
+}
+
+.actualiser-dossiers {
+	font-size: 14px;
+}
