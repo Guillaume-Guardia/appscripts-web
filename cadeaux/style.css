@@ -540,6 +540,66 @@ button.menu-carte::after {
 	min-width: 140px;
 }
 
+/* Famille : « Une personne » ou « En commun » ; le curseur glisse sous le mode choisi */
+.choix-mode {
+	position: relative;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	padding: 4px;
+	border-radius: 999px;
+	background: var(--surface-2);
+	box-shadow: inset 0 0 0 1px var(--bord);
+}
+.choix-mode-curseur {
+	position: absolute;
+	top: 4px;
+	bottom: 4px;
+	left: 4px;
+	width: calc(50% - 4px);
+	border-radius: 999px;
+	background: var(--surface);
+	box-shadow: var(--ombre);
+	transition:
+		transform 0.28s cubic-bezier(0.3, 1.4, 0.6, 1),
+		background-color 0.2s;
+}
+.choix-mode.commun .choix-mode-curseur {
+	transform: translateX(100%);
+	background: var(--rouge);
+}
+.choix-mode button {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 40px;
+	border: 0;
+	border-radius: 999px;
+	background: none;
+	color: var(--texte-doux);
+	font: inherit;
+	font-size: 0.9rem;
+	font-weight: 700;
+	cursor: pointer;
+	transition: color 0.2s;
+}
+.choix-mode button[aria-checked="true"] {
+	color: var(--texte);
+}
+.choix-mode.commun button[aria-checked="true"] {
+	color: var(--sur-rouge);
+}
+.choix-mode svg {
+	width: 20px;
+	height: 20px;
+}
+@media (prefers-reduced-motion: reduce) {
+	.choix-mode-curseur {
+		transition: none;
+	}
+}
+
 .puces {
 	display: flex;
 	flex-wrap: wrap;
@@ -623,7 +683,7 @@ button.menu-carte::after {
 	opacity: 0.75;
 	border-style: dashed;
 }
-/* Disponibles : cadeau déjà réservé, gardé dans la liste mais hachuré (pas d'opacité : le texte
+/* Famille et Disponibles : cadeau déjà réservé, gardé dans la liste mais hachuré (pas d'opacité : le texte
    resterait sous 4,5:1) */
 .carte.grise {
 	background: repeating-linear-gradient(
