@@ -848,6 +848,10 @@ button.menu-carte::after {
 	background: var(--or-fond);
 	color: var(--or);
 }
+.badge.achete {
+	background: var(--vert-fond);
+	color: var(--vert);
+}
 .badge.envie-1 {
 	background: var(--or-fond);
 	color: var(--or);
@@ -1378,8 +1382,13 @@ input[type="date"] {
 	color: var(--texte-doux);
 }
 
-/* Case « Partager » d'un cadeau qu'on offre */
-.case-partage {
+/* Cases « Déjà acheté » et « Partager » d'un cadeau qu'on offre */
+.carte-cases {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.case-carte {
 	display: flex;
 	align-items: center;
 	gap: 8px;
@@ -1388,7 +1397,7 @@ input[type="date"] {
 	color: var(--texte-doux);
 	cursor: pointer;
 }
-.case-partage input {
+.case-carte input {
 	width: 18px;
 	height: 18px;
 	margin: 0;
