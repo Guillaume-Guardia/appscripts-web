@@ -1,0 +1,74 @@
+/* Recherche d'emploi : recherche d'une candidature dans un formulaire, et filtres des candidatures. */
+
+/* Recherche d'une candidature (entretien, activité) : les résultats sous le champ */
+.resultats-candidature {
+	list-style: none;
+	margin: 4px 0 0;
+	padding: 4px;
+	border: 1px solid var(--bord);
+	border-radius: 10px;
+	background: var(--surface);
+}
+
+.resultats-candidature li.detail {
+	padding: 8px 10px;
+}
+
+.resultats-candidature button {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 8px;
+	width: 100%;
+	min-height: 44px;
+	padding: 8px 10px;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	text-align: left;
+}
+
+.resultats-candidature button:hover,
+.resultats-candidature button:focus-visible {
+	background: var(--surface-2);
+}
+
+.resultats-candidature .creer-candidature {
+	color: var(--accent);
+	font-weight: 600;
+}
+
+/* Filtres des candidatures : statut et recherche, puis « Plus de filtres » à déplier */
+.filtres-candidatures {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.plus-de-filtres {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.plus-de-filtres[open] {
+	padding: 4px 12px 12px;
+	border: 1px solid var(--bord);
+	border-radius: 10px;
+	background: var(--surface);
+}
+
+.plus-de-filtres summary {
+	min-height: 40px;
+	display: flex;
+	align-items: center;
+	font-weight: 600;
+	color: var(--accent);
+	cursor: pointer;
+}
+
+.plus-de-filtres label:not(.case) {
+	font-weight: 600;
+	font-size: 14px;
+	margin-top: 6px;
+}
