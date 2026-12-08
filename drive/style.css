@@ -4,6 +4,7 @@
 	--accent: #1f6f6a;
 	--accent-fonce: #164f4b;
 	--entete: #1f6f6a;
+	--orange: #a35a00;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -12,6 +13,7 @@
 		--accent-fonce: #a8e2db;
 		--sur-accent: #0b2422;
 		--entete: #164a46;
+		--orange: #f0b45c;
 	}
 }
 
@@ -20,6 +22,7 @@
 	--accent-fonce: #a8e2db;
 	--sur-accent: #0b2422;
 	--entete: #164a46;
+	--orange: #f0b45c;
 }
 
 /* Dépôt : scanner en grand, choix d'un fichier en dessous */
@@ -199,4 +202,96 @@
 
 .actualiser-dossiers {
 	font-size: 14px;
+}
+
+/* Onglets : documents à décider, billets */
+.onglets {
+	display: flex;
+	gap: 4px;
+	padding: 4px;
+	margin-bottom: 10px;
+	background: var(--surface-2);
+	border-radius: var(--rayon);
+}
+
+.onglets button {
+	flex: 1;
+	min-width: 0;
+	min-height: 40px;
+	padding: 0 4px;
+	border: none;
+	background: transparent;
+	color: var(--texte-doux);
+	font-weight: 600;
+	font-size: 14px;
+}
+
+.onglets button[aria-selected="true"] {
+	background: var(--surface);
+	color: var(--texte);
+	box-shadow: var(--ombre);
+}
+
+/* Billets : la carte ouvre le fichier ; bientôt expirés bordés d'orange */
+.billet {
+	margin-bottom: 8px;
+	border-left: 4px solid transparent;
+}
+
+.billet.bientot {
+	border-left-color: var(--orange);
+}
+
+.billet a {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 12px 14px 6px;
+	color: var(--texte);
+	text-decoration: none;
+}
+
+.billet .enseigne {
+	font-size: 14px;
+	color: var(--texte-doux);
+}
+
+.quand {
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.quand.bientot {
+	color: var(--orange);
+}
+
+.actions-billet {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	padding: 0 14px 10px;
+}
+
+.actions-billet button {
+	min-height: 36px;
+	padding: 0 12px;
+	font-size: 14px;
+}
+
+.repli {
+	margin-top: 8px;
+}
+
+.repli summary {
+	padding: 8px 0;
+	color: var(--texte-doux);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.case-utilise {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 8px 0;
 }
