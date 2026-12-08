@@ -1,0 +1,42 @@
+/* Profil (contenu des CV) : éléments de chaque section, compétences en pastilles. */
+
+.ligne-profil {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.titre-ligne-profil {
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+/* Le résumé d'une variante : ses deux premières lignes. */
+.ligne-profil .detail {
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.categorie-competences h4 {
+	margin: 8px 0 6px;
+	font-size: 14px;
+	color: var(--texte-doux);
+}
+
+.pastilles-competences {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.pastille-competence {
+	min-height: 32px;
+	padding: 2px 12px;
+	border: 1px solid var(--bord);
+	border-radius: 999px;
+	background: var(--surface-2);
+	color: inherit;
+	font-size: 14px;
+}
