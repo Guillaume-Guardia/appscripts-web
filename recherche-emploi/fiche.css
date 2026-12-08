@@ -43,3 +43,62 @@
 	color: inherit;
 	text-align: left;
 }
+
+/* Liens de la fiche : l'offre, le site où elle a été trouvée */
+.liens-fiche {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 16px;
+}
+
+/* Onglet Candidatures : un bloc par entreprise, ses candidatures dessous */
+.brique-entreprise {
+	padding: 0;
+	margin-bottom: 12px;
+	overflow: hidden;
+}
+
+.tete-brique,
+.ligne-brique {
+	display: block;
+	width: 100%;
+	min-height: 44px;
+	padding: 10px 14px;
+	border: none;
+	border-radius: 0;
+	background: transparent;
+	text-align: left;
+	color: inherit;
+}
+
+.tete-brique {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 8px;
+	background: var(--surface-2);
+}
+
+.tete-brique h3 {
+	margin: 0;
+	font-size: 17px;
+	overflow-wrap: anywhere;
+}
+
+.ligne-brique {
+	border-top: 1px solid var(--bord);
+}
+
+.ligne-brique h4 {
+	margin: 0;
+	font-size: 15px;
+	overflow-wrap: anywhere;
+}
+
+.ligne-brique p {
+	margin: 2px 0 0;
+}
+
+.ligne-brique.inactive {
+	opacity: 0.7;
+}

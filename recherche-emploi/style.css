@@ -139,3 +139,17 @@ button.ligne-carte.contenu-carte {
 .quand.bientot {
 	color: var(--orange);
 }
+
+/* Lien ouvert dans un nouvel onglet, présenté comme un bouton (site d'un job site) */
+.bouton-lien {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 16px;
+	border: 1px solid var(--accent);
+	border-radius: 999px;
+	background: var(--surface);
+	color: var(--accent);
+	font-weight: 600;
+	text-decoration: none;
+}
