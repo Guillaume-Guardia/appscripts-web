@@ -124,3 +124,16 @@
 		box-shadow: none;
 	}
 }
+
+/* Repère d'un choix qui contient des mots-clés de l'offre */
+.repere-offre {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 0 6px;
+	border-radius: 999px;
+	background: var(--accent);
+	color: var(--sur-accent, #fff);
+	font-size: 11px;
+	font-weight: 600;
+	vertical-align: 1px;
+}
