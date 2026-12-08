@@ -166,6 +166,17 @@
 			]
 		},
 		{
+			"name": "Recherche d’emploi",
+			"url": "recherche-emploi/",
+			"icons": [
+				{
+					"src": "recherche-emploi/icons/icon-192.png",
+					"sizes": "192x192",
+					"type": "image/png"
+				}
+			]
+		},
+		{
 			"name": "Perudo",
 			"url": "perudo/",
 			"icons": [

@@ -1,0 +1,141 @@
+/* Styles propres à Recherche d’emploi ; le reste est dans ../shared/base.css. */
+
+:root {
+	--accent: #8c564b;
+	--accent-fonce: #6e4036;
+	--entete: #8c564b;
+	--orange: #a35a00;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--accent: #e0a99c;
+		--accent-fonce: #f0c8be;
+		--sur-accent: #2b1410;
+		--entete: #4a2c25;
+		--orange: #f0b45c;
+	}
+}
+
+:root[data-theme="dark"] {
+	--accent: #e0a99c;
+	--accent-fonce: #f0c8be;
+	--sur-accent: #2b1410;
+	--entete: #4a2c25;
+	--orange: #f0b45c;
+}
+
+.onglets {
+	display: flex;
+	gap: 4px;
+	padding: 4px;
+	margin-bottom: 10px;
+	background: var(--surface-2);
+	border-radius: var(--rayon);
+}
+
+/* Chaque onglet prend la largeur de son libellé (« Candidatures » ne tient pas dans un
+   cinquième de la barre) ; sur un écran très étroit, le libellé se coupe. */
+.onglets button {
+	flex: 1 1 auto;
+	min-width: 0;
+	min-height: 40px;
+	padding: 0 4px;
+	border: none;
+	background: transparent;
+	color: var(--texte-doux);
+	font-weight: 600;
+	font-size: 13px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.onglets button[aria-selected="true"] {
+	background: var(--surface);
+	color: var(--texte);
+	box-shadow: var(--ombre);
+}
+
+/* La place du bouton flottant, sous le dernier élément. */
+.liste {
+	padding-bottom: 76px;
+}
+
+.carte h3 {
+	margin: 0;
+	font-size: 16px;
+	overflow-wrap: anywhere;
+}
+
+.carte p {
+	margin: 2px 0 0;
+}
+
+.detail {
+	font-size: 14px;
+	color: var(--texte-doux);
+}
+
+.ligne-carte {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	margin-bottom: 10px;
+}
+
+.ligne-carte.inactive {
+	box-shadow: none;
+	background: transparent;
+}
+
+.contenu-carte {
+	flex: 1;
+	min-width: 0;
+	padding: 12px 14px;
+	border: none;
+	background: transparent;
+	text-align: left;
+	color: inherit;
+}
+
+button.ligne-carte.contenu-carte {
+	display: block;
+	background: var(--surface);
+}
+
+.droite {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	flex-shrink: 0;
+	padding-right: 10px;
+}
+
+/* Échéances : en retard en rouge, bientôt en orange */
+.echeance-carte {
+	padding: 12px 14px;
+	margin-bottom: 10px;
+	border-left: 4px solid transparent;
+}
+
+.echeance-carte.retard {
+	border-left-color: var(--danger);
+}
+
+.echeance-carte.bientot {
+	border-left-color: var(--orange);
+}
+
+.quand {
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.quand.retard {
+	color: var(--danger);
+}
+
+.quand.bientot {
+	color: var(--orange);
+}

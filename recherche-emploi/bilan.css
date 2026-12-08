@@ -1,0 +1,43 @@
+/* Bilan (tuiles et barres) et Chrono (la session en cours). */
+
+.tuiles {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px;
+	margin-bottom: 12px;
+}
+
+.tuile {
+	padding: 12px 14px;
+}
+
+.tuile .libelle,
+.tuile .precision {
+	font-size: 13px;
+	color: var(--texte-doux);
+}
+
+.tuile .valeur {
+	font-size: 22px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Chrono : la session en cours */
+.chrono {
+	padding: 16px;
+	margin-bottom: 12px;
+	text-align: center;
+}
+
+.chrono .valeur {
+	font-size: 40px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.barre {
+	height: 8px;
+	border-radius: 4px;
+	background: var(--accent);
+}

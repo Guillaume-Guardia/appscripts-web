@@ -1,0 +1,45 @@
+/* Candidatures : statut en pastille et fiche d'une candidature. */
+
+/* Statut d'une candidature, en pastille */
+.statut {
+	display: inline-block;
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: var(--surface-2);
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.statut.ferme {
+	color: var(--texte-doux);
+}
+
+.statut.entretien {
+	background: var(--accent);
+	color: var(--sur-accent, #fff);
+}
+
+/* Fiche d'une candidature */
+.fiche h3 {
+	margin: 16px 0 6px;
+	font-size: 15px;
+}
+
+.actions-fiche {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+.ligne-fiche {
+	display: block;
+	width: 100%;
+	padding: 8px 0;
+	border: none;
+	border-bottom: 1px solid var(--surface-2);
+	background: transparent;
+	color: inherit;
+	text-align: left;
+}
