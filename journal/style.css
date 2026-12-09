@@ -1,0 +1,79 @@
+/* Styles propres à Journal ; le reste est dans ../shared/base.css. */
+
+:root {
+	--accent: #6a4c93;
+	--accent-fonce: #523a73;
+	--entete: #6a4c93;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--accent: #c3a6e6;
+		--accent-fonce: #dac8f0;
+		--sur-accent: #1e1430;
+		--entete: #3a2a52;
+	}
+}
+
+:root[data-theme="dark"] {
+	--accent: #c3a6e6;
+	--accent-fonce: #dac8f0;
+	--sur-accent: #1e1430;
+	--entete: #3a2a52;
+}
+
+.ressenti-du-jour {
+	margin: 0 0 10px;
+	font-size: 14px;
+	color: var(--texte-doux);
+}
+
+.ressenti-du-jour::before {
+	content: "";
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	margin-right: 8px;
+	border-radius: 50%;
+	background: var(--accent);
+	vertical-align: 1px;
+}
+
+.ressenti-du-jour.ecrit::before {
+	background: var(--vert);
+}
+
+.saisie {
+	padding: 16px;
+}
+
+.saisie textarea {
+	min-height: 180px;
+	resize: vertical;
+}
+
+.notes-du-jour ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.note {
+	padding: 10px 14px;
+	margin-bottom: 8px;
+}
+
+.note[aria-busy="true"] {
+	opacity: 0.55;
+}
+
+.note p {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+.note .quand {
+	color: var(--texte-doux);
+	font-size: 13px;
+	margin-bottom: 2px;
+}
