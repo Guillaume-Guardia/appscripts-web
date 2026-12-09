@@ -1,0 +1,88 @@
+/* La feuille A4 de la lettre de motivation (aperçu et copie imprimée), sur le modèle de
+   feuille-cv.css : couleurs fixes, le thème sombre ne s'imprime pas. */
+.feuille-lettre {
+	box-sizing: border-box;
+	width: 210mm;
+	min-height: 297mm;
+	padding: 20mm 22mm;
+	background: #fff;
+	color: #1d2a2c;
+	font:
+		11pt / 1.5 system-ui,
+		-apple-system,
+		"Segoe UI",
+		Roboto,
+		sans-serif;
+	box-shadow: 0 2px 10px rgb(0 0 0 / 0.15);
+	print-color-adjust: exact;
+	-webkit-print-color-adjust: exact;
+}
+
+.feuille-lettre p {
+	margin: 0 0 10pt;
+}
+
+.impression-cv .feuille-lettre {
+	box-shadow: none;
+}
+
+.expediteur-lettre {
+	display: flex;
+	flex-direction: column;
+	color: #5d6b6c;
+	overflow-wrap: anywhere;
+}
+
+.expediteur-lettre strong {
+	color: #1d2a2c;
+	font-size: 13pt;
+}
+
+.feuille-lettre .destinataire-lettre {
+	margin-top: 14pt;
+	text-align: right;
+	font-weight: 600;
+}
+
+.date-lettre {
+	text-align: right;
+}
+
+.feuille-lettre .objet-lettre {
+	margin: 14pt 0;
+}
+
+.corps-lettre {
+	text-align: justify;
+	hyphens: auto;
+}
+
+.feuille-lettre .signature-lettre {
+	margin-top: 18pt;
+	text-align: right;
+	font-weight: 600;
+}
+
+/* Le dialogue : sections des paragraphes et brouillon. */
+.section-lettre {
+	margin: 8px 0;
+	padding: 4px 8px;
+	border: 1px solid var(--bord);
+	border-radius: 8px;
+}
+
+.section-lettre legend {
+	padding: 0 4px;
+	font-weight: 600;
+}
+
+.brouillon-lettre {
+	font: inherit;
+	line-height: 1.45;
+}
+
+.import-lettres {
+	margin-top: 12px;
+	padding-top: 8px;
+	border-top: 1px solid var(--bord);
+}
