@@ -1291,6 +1291,174 @@ button.ligne:last-child {
 	font-size: 0.85rem;
 }
 
+/* Cartes et ranges : une ligne par place (mes cartes, le tableau, chaque adversaire), le sélecteur
+   de carte ou la range ouverts sous leur ligne. */
+
+.calcul-donne {
+	margin-bottom: 10px;
+}
+
+.donne-corps {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 0 14px 14px;
+}
+
+.donne-ligne {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 10px;
+}
+
+.donne-titre {
+	min-width: 6.5em;
+	font-weight: 600;
+	font-size: 0.9rem;
+}
+
+.donne-places {
+	display: flex;
+	gap: 4px;
+}
+
+.donne-place {
+	min-height: 0;
+	padding: 2px;
+	border: 2px solid transparent;
+	border-radius: 0.45em;
+	background: transparent;
+	font-size: 0.95rem;
+}
+
+.donne-place[aria-pressed="true"] {
+	border-color: var(--accent);
+}
+
+.calcul-donne .carte-jeu.vide {
+	border: 1px dashed var(--texte-doux);
+	background: var(--surface-2);
+}
+
+.donne-range {
+	min-height: 32px;
+	margin-left: auto;
+	padding: 4px 12px;
+	font-size: 0.8rem;
+}
+
+.donne-range[aria-pressed="true"],
+.editeur-range-prereglages button[aria-pressed="true"] {
+	border-color: var(--accent);
+	background: var(--accent);
+	color: var(--sur-accent);
+}
+
+.donne-aide {
+	margin: 0;
+	font-size: 0.78rem;
+}
+
+.selecteur-carte,
+.editeur-range {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 10px;
+	border-radius: var(--rayon);
+	background: var(--surface-2);
+}
+
+.selecteur-grille {
+	display: grid;
+	grid-template-columns: repeat(13, minmax(0, 1fr));
+	gap: 3px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.selecteur-case {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	min-width: 0;
+	min-height: 0;
+	padding: 4px 0;
+	border-color: #c9c2b4;
+	border-radius: 6px;
+	background: #fffdf8;
+	color: #1d2a2c;
+	font-size: 0.8rem;
+	font-weight: 800;
+	line-height: 1.05;
+}
+
+.selecteur-case.rouge {
+	color: #b3261e;
+}
+
+.selecteur-case[aria-pressed="true"] {
+	outline: 2px solid var(--accent);
+	outline-offset: 1px;
+}
+
+.selecteur-case:disabled {
+	opacity: 0.25;
+}
+
+.selecteur-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+.selecteur-actions button {
+	min-height: 34px;
+	padding: 4px 14px;
+	font-size: 0.85rem;
+}
+
+.editeur-range-titre {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 4px 10px;
+	margin: 0;
+}
+
+.editeur-range-prereglages {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.editeur-range-prereglages button {
+	min-height: 30px;
+	padding: 3px 10px;
+	font-size: 0.78rem;
+}
+
+.editeur-range-grille {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.editeur-range-grille .live-mains-case {
+	background: var(--surface);
+	color: var(--texte-doux);
+	font-weight: 500;
+}
+
+.editeur-range-grille .live-mains-case.dans-range {
+	font-weight: 700;
+	background: var(--accent);
+	color: var(--sur-accent);
+}
+
 /* Ma main : mes cartes, la main qu'elles font, mon équité */
 
 .calcul-carte {
