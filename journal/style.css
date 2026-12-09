@@ -22,13 +22,13 @@
 	--entete: #3a2a52;
 }
 
-.ressenti-du-jour {
+.ecrit-aujourdhui {
 	margin: 0 0 10px;
 	font-size: 14px;
 	color: var(--texte-doux);
 }
 
-.ressenti-du-jour::before {
+.ecrit-aujourdhui::before {
 	content: "";
 	display: inline-block;
 	width: 8px;
@@ -39,7 +39,7 @@
 	vertical-align: 1px;
 }
 
-.ressenti-du-jour.ecrit::before {
+.ecrit-aujourdhui.ecrit::before {
 	background: var(--vert);
 }
 
@@ -76,4 +76,28 @@
 	color: var(--texte-doux);
 	font-size: 13px;
 	margin-bottom: 2px;
+}
+
+.onglets {
+	display: flex;
+	gap: 4px;
+	padding: 4px;
+	margin-bottom: 12px;
+	background: var(--surface-2);
+	border-radius: var(--rayon);
+}
+
+.onglets button {
+	flex: 1;
+	min-height: 40px;
+	border: none;
+	background: transparent;
+	color: var(--texte-doux);
+	font-weight: 600;
+}
+
+.onglets button[aria-selected="true"] {
+	background: var(--surface);
+	color: var(--texte);
+	box-shadow: var(--ombre);
 }

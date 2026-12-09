@@ -1,7 +1,7 @@
 {
 	"name": "Journal",
 	"short_name": "Journal",
-	"description": "Les notes et le ressenti du jour, rédigés dans le journal.",
+	"description": "Les notes du jour, rédigées en chapitres et lues comme un livre.",
 	"lang": "fr",
 	"id": "./",
 	"start_url": "./",

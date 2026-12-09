@@ -1,0 +1,101 @@
+/* Lecture : une page de livre à la fois (onglet Lire). */
+
+.lecture > select {
+	width: 100%;
+	margin-bottom: 10px;
+}
+
+.pages {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin-bottom: 10px;
+}
+
+.pages select {
+	flex: 1;
+	min-width: 0;
+}
+
+.pages button {
+	flex: none;
+	width: 44px;
+	font-size: 22px;
+	line-height: 1;
+}
+
+.page {
+	padding: 20px 20px 12px;
+	font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+	font-size: 18px;
+	line-height: 1.65;
+	scroll-margin-top: 80px;
+}
+
+.page .titre-livre {
+	margin: 0;
+	font-size: 13px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--texte-doux);
+	font-family: inherit;
+}
+
+.page h2 {
+	margin: 4px 0 18px;
+	font-size: 24px;
+	line-height: 1.25;
+}
+
+.page p,
+.page ul,
+.page ol,
+.page blockquote {
+	margin: 0 0 1em;
+	overflow-wrap: anywhere;
+}
+
+.page p {
+	text-indent: 1.2em;
+}
+
+.page h4 {
+	margin: 1.4em 0 0.6em;
+	font-size: 19px;
+}
+
+.page blockquote {
+	padding-left: 14px;
+	border-left: 3px solid var(--bord);
+	color: var(--texte-doux);
+}
+
+.page pre {
+	overflow-x: auto;
+	padding: 10px;
+	font-size: 14px;
+	line-height: 1.4;
+	background: var(--surface-2);
+	border-radius: 8px;
+}
+
+.page code {
+	font-size: 0.85em;
+}
+
+.page .image-absente {
+	text-indent: 0;
+	font-style: italic;
+	color: var(--texte-doux);
+}
+
+.page .numero-page {
+	text-indent: 0;
+	text-align: center;
+	font-size: 13px;
+	color: var(--texte-doux);
+}
+
+.page a {
+	color: var(--accent-fonce);
+}
