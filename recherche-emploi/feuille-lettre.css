@@ -86,3 +86,16 @@
 	padding-top: 8px;
 	border-top: 1px solid var(--bord);
 }
+
+/* Un paragraphe à cocher, et son bouton de modification. */
+.ligne-paragraphe {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+}
+
+.ligne-paragraphe .case {
+	flex: 1;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}

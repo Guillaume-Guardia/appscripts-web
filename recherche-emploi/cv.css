@@ -137,3 +137,8 @@
 	font-weight: 600;
 	vertical-align: 1px;
 }
+
+/* Ajout d'un élément du profil ou d'un paragraphe, sous sa liste */
+.ajout-cv {
+	margin-top: 8px;
+}
