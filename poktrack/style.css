@@ -1614,6 +1614,8 @@ button.ligne:last-child {
 
 :root {
 	--partage: #a77b00;
+	/* EV des mains (carte Mains reçues) : titre et courbe. */
+	--ev: var(--partage);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -2711,6 +2713,45 @@ button.live-lien {
 	stroke-width: 2;
 	stroke-linejoin: round;
 	vector-effect: non-scaling-stroke;
+}
+
+/* Cumul en EV : chaque tapis compté à son espérance, en pointillé sous le cumul réel. */
+.live-mains-cumul .trait-ev {
+	fill: none;
+	stroke: var(--ev);
+	stroke-width: 1.5;
+	stroke-dasharray: 5 3;
+	stroke-linejoin: round;
+	vector-effect: non-scaling-stroke;
+}
+
+.live-mains-legende {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 12px;
+}
+
+/* Réel et EV dans le titre de la carte : la couleur et le trait de leur courbe. */
+.live-mains-legende > .reel {
+	color: var(--accent);
+}
+
+.live-mains-legende > .ev {
+	color: var(--ev);
+}
+
+.live-mains-legende > .reel::before,
+.live-mains-legende > .ev::before {
+	content: "";
+	display: inline-block;
+	width: 14px;
+	margin-right: 5px;
+	vertical-align: middle;
+	border-top: 2px solid var(--accent);
+}
+
+.live-mains-legende > .ev::before {
+	border-top: 2px dashed var(--ev);
 }
 
 .live-mains-barres {
