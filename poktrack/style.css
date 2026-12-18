@@ -154,6 +154,8 @@ button.filtres-effacer {
 }
 
 .onglets {
+	position: relative;
+	isolation: isolate;
 	display: flex;
 	gap: 4px;
 	padding: 4px;
@@ -162,13 +164,16 @@ button.filtres-effacer {
 	border-radius: var(--rayon);
 }
 
-/* Six onglets sur un téléphone : un libellé long passe sur deux lignes, dans un rectangle
-   arrondi (le bouton rond de base deviendrait un cercle). */
+/* Onglets de taille fixe, tous la même : largeur partagée, hauteur d'une ligne, libellé trop long
+   coupé ; rectangle arrondi (le bouton rond de base deviendrait un cercle). */
 .onglets button {
-	flex: 1;
+	flex: 1 1 0;
 	min-width: 0;
-	min-height: 40px;
+	height: 40px;
 	padding: 6px 4px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 	border-radius: calc(var(--rayon) - 4px);
 	font-size: 14px;
 	line-height: 1.2;
@@ -182,6 +187,65 @@ button.filtres-effacer {
 	background: var(--surface);
 	color: var(--texte);
 	box-shadow: var(--ombre);
+}
+
+/* Survol à la souris (BarreOnglets, suiviSouris) : un fond glisse d'un onglet à l'autre et penche
+   vers la souris, le libellé la suit un peu. Sous l'onglet affiché, qui garde son fond. */
+.onglets button {
+	position: relative;
+	transition:
+		color 0.2s,
+		transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.onglets-survol {
+	position: absolute;
+	top: 4px;
+	bottom: 4px;
+	left: 0;
+	z-index: -1;
+	width: var(--survol-l, 0);
+	border-radius: calc(var(--rayon) - 4px);
+	background: color-mix(in srgb, var(--accent) 14%, transparent);
+	opacity: 0;
+	pointer-events: none;
+	transform: translateX(
+		calc(var(--survol-x, 0px) + var(--survol-decalage, 0px))
+	);
+	transition:
+		transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+		width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+		opacity 0.2s;
+}
+
+.onglets:not([data-survol]) .onglets-survol {
+	transition: opacity 0.2s;
+}
+
+.onglets[data-survol] .onglets-survol {
+	opacity: 1;
+}
+
+@media (hover: hover) {
+	.onglets[data-survol] button:hover {
+		color: var(--texte);
+		transform: translateX(calc(var(--survol-decalage, 0px) / 2));
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.onglets button,
+	.onglets-survol {
+		transition: opacity 0.2s;
+	}
+
+	.onglets[data-survol] button:hover {
+		transform: none;
+	}
+
+	.onglets-survol {
+		transform: translateX(var(--survol-x, 0px));
+	}
 }
 
 /* Montants : le signe porte le sens, la couleur le souligne. */
@@ -1603,8 +1667,8 @@ main:has(#onglet-live) {
 	}
 
 	.onglets-defilants .onglets button {
-		flex: none;
-		padding: 6px 12px;
+		flex: 0 0 88px;
+		padding: 6px 8px;
 		font-size: 13px;
 		white-space: nowrap;
 	}
@@ -3752,4 +3816,193 @@ main:has(#onglet-sessions) {
 
 .sessions-cartes .rouge {
 	color: var(--danger);
+}
+
+/* Bloc « Par tournoi » du détail : tableau sur grand écran, liste avec barres de ROI sur téléphone. */
+
+.par-tournoi-tri {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+.par-tournoi-tableau th[aria-sort] {
+	color: var(--accent);
+}
+
+.par-tournoi-format {
+	display: block;
+}
+
+.par-tournoi-tableau tfoot td {
+	border-top: 2px solid var(--bord);
+	font-weight: 700;
+}
+
+.par-tournoi-tableau tr.ouvert > td,
+.par-tournoi-ouvert > td,
+.par-tournoi-liste li.ouvert {
+	background: var(--surface);
+}
+
+#ecran-app .par-tournoi-ouvert > td {
+	padding: 4px 8px 12px;
+	text-align: left;
+	white-space: normal;
+}
+
+.par-tournoi-fiche {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-width: 0;
+}
+
+.par-tournoi-fiche .tableau {
+	max-height: 320px;
+	overflow-y: auto;
+}
+
+.par-tournoi-liste ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.par-tournoi-liste li {
+	border-top: 1px solid var(--bord);
+}
+
+.par-tournoi-liste li.ouvert {
+	padding-bottom: 12px;
+}
+
+/* En grille : la barre et le montant ont la même place sur chaque ligne, quelle que soit la
+   longueur du nom ou du montant. */
+.par-tournoi-ligne {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 72px 100px;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	min-height: 52px;
+	padding: 6px 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.par-tournoi-nom {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.par-tournoi-nom small {
+	font-size: 12px;
+}
+
+/* Recherche : loupe dans le champ, à gauche. */
+/* Recherche, tri et sens sur une ligne : la recherche prend la place qui reste. */
+.par-tournoi-outils {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.par-tournoi-recherche {
+	position: relative;
+	flex: 1;
+	min-width: 0;
+}
+
+#ecran-app .par-tournoi-outils select {
+	flex: none;
+	width: auto;
+	max-width: 40%;
+}
+
+.par-tournoi-recherche svg {
+	position: absolute;
+	top: 50%;
+	left: 12px;
+	width: 18px;
+	height: 18px;
+	transform: translateY(-50%);
+	fill: none;
+	stroke: var(--texte-doux);
+	stroke-width: 2;
+	stroke-linecap: round;
+	pointer-events: none;
+}
+
+#ecran-app .par-tournoi-recherche input {
+	padding-left: 38px;
+}
+
+/* Trait au milieu : le ROI part à droite s'il est positif, à gauche sinon. */
+.par-tournoi-barre {
+	display: flex;
+	height: 12px;
+	background:
+		linear-gradient(var(--bord), var(--bord)) center / 1px 100% no-repeat;
+}
+
+.par-tournoi-barre span {
+	height: 100%;
+}
+
+.par-tournoi-barre .gain {
+	margin-left: 50%;
+	border-radius: 0 4px 4px 0;
+	background: var(--vert);
+}
+
+.par-tournoi-barre .perte {
+	margin-left: auto;
+	margin-right: 50%;
+	border-radius: 4px 0 0 4px;
+	background: var(--danger);
+}
+
+.par-tournoi-ligne .montant {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+.par-tournoi-sens,
+.par-tournoi-plus {
+	flex: none;
+	min-width: 44px;
+	min-height: 44px;
+	border: 1px solid var(--bord);
+	border-radius: 10px;
+	background: var(--surface);
+	color: var(--accent);
+	font: inherit;
+	font-weight: 600;
+}
+
+.par-tournoi-plus {
+	align-self: flex-start;
+	padding: 0 14px;
+}
+
+@media (min-width: 720px) {
+	.par-tournoi-liste {
+		display: none;
+	}
+}
+
+@media (max-width: 719.98px) {
+	.par-tournoi-tableau {
+		display: none;
+	}
 }
