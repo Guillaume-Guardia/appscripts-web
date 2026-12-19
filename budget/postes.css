@@ -125,6 +125,7 @@
 	}
 }
 
+.pastille.frequence-hebdomadaire,
 .pastille.frequence-mensuel,
 .pastille.frequence-autre {
 	background: var(--surface-2);
