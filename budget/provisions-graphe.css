@@ -1,4 +1,4 @@
-/* Graphe des provisions sur 12 mois (bloc Provisions) et fenêtre « Comment combler ? ». */
+/* Graphe des provisions sur 12 mois (onglet À venir) et fenêtre « Comment combler ? ». */
 
 .graphe-provisions {
 	margin: 8px 0 12px;
@@ -127,6 +127,14 @@
 	border: 2px solid var(--accent);
 }
 
+.choix-comblement input {
+	width: 20px;
+	min-height: 20px;
+	height: 20px;
+	flex-shrink: 0;
+	margin: 2px 0 0;
+}
+
 .choix-comblement .detail {
 	display: block;
 	font-size: 13px;
@@ -145,7 +153,9 @@
 
 .colonne-projection {
 	display: flex;
+	position: relative;
 	height: 100%;
+	min-width: 0;
 	flex: 1;
 	flex-direction: column;
 	justify-content: flex-end;
@@ -161,4 +171,22 @@
 
 .barre-projection.en-retard {
 	background: var(--danger);
+}
+
+/* Les montants du premier et du dernier mois, sous leur initiale, vers l'intérieur du graphe */
+.projection {
+	margin-bottom: 20px;
+}
+
+.colonne-projection .montant {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	padding: 0;
+	white-space: nowrap;
+}
+
+.colonne-projection:last-child .montant {
+	right: 0;
+	left: auto;
 }

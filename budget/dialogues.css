@@ -164,3 +164,13 @@
 .virement.fait h3 {
 	text-decoration: line-through;
 }
+
+/* Comment une dépense mise de côté est payée, dans sa fenêtre */
+.choix-provision {
+	margin: 12px 0 0;
+}
+
+.choix-provision legend {
+	padding: 0 0 6px;
+	font-weight: 600;
+}
