@@ -1,0 +1,112 @@
+/* Fiche d'un poste : le montant du mois, puis son montant mois par mois, en frise (un an ou moins)
+   ou en graphe (au-delà, graphe.css). */
+
+.dialogue-fiche {
+	width: min(880px, calc(100vw - 24px));
+}
+
+.tuile.du-mois {
+	margin: 12px 0 4px;
+}
+
+.entete-historique {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 4px 12px;
+}
+
+.entete-historique .detail {
+	margin: 0;
+}
+
+.entete-historique .filtres {
+	margin: 4px 0 10px;
+}
+
+/* Frise : les mois, les périodes en barres, le montant de chaque mois */
+.frise {
+	display: grid;
+	gap: 6px 3px;
+	font-size: 13px;
+	font-variant-numeric: tabular-nums;
+}
+
+.mois-frise,
+.montant-frise {
+	text-align: center;
+	color: var(--texte-doux);
+	white-space: nowrap;
+}
+
+.mois-frise {
+	padding: 3px 0;
+	border-radius: 6px;
+}
+
+.mois-frise.affiche {
+	background: var(--texte);
+	color: var(--surface);
+	font-weight: 700;
+}
+
+.montant-frise.affiche {
+	color: var(--texte);
+	font-weight: 700;
+}
+
+.barre-frise {
+	overflow: hidden;
+	padding: 8px 10px;
+	border-radius: 8px;
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.barre-frise.continue-avant {
+	border-top-left-radius: 0;
+	border-bottom-left-radius: 0;
+}
+
+.barre-frise.continue-apres {
+	border-top-right-radius: 0;
+	border-bottom-right-radius: 0;
+}
+
+.barre-frise.passee {
+	background: var(--surface-2);
+	color: var(--texte);
+}
+
+.barre-frise.affichee {
+	background: var(--accent);
+	color: var(--sur-accent, #fff);
+}
+
+.barre-frise.prevue {
+	outline: 1px dashed var(--accent);
+	outline-offset: -1px;
+	background: color-mix(in srgb, var(--accent) 12%, transparent);
+	color: var(--accent-fonce);
+}
+
+/* Périodes : passées en retrait, prévues marquées, les plus anciennes repliées */
+.periodes li.passee {
+	color: var(--texte-doux);
+}
+
+.badge-mois.prevue {
+	outline: 1px dashed var(--accent);
+	background: transparent;
+	color: var(--accent-fonce);
+}
+
+.periodes-anciennes > summary {
+	padding: 10px 4px;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--accent-fonce);
+	cursor: pointer;
+}

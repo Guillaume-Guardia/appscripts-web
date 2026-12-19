@@ -1,0 +1,179 @@
+/* Fiche d'un salaire : le calendrier de ses bulletins, les mois à compléter et le bulletin du mois
+   choisi ; fenêtre d'ajout d'un bulletin. */
+
+.alerte-bulletins,
+.ligne-poste .alerte-bulletins {
+	color: var(--danger);
+	font-weight: 600;
+}
+
+.choix-annee {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+}
+
+.choix-annee .bouton-icone {
+	font-size: 22px;
+}
+
+.mois-bulletins {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: 6px;
+}
+
+.mois-bulletins button {
+	display: grid;
+	min-height: 52px;
+	padding: 4px 0;
+	justify-items: center;
+	align-content: center;
+	border: 2px solid transparent;
+	border-radius: 10px;
+	background: var(--surface-2);
+	color: var(--texte);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.mois-bulletins button:disabled {
+	background: transparent;
+	color: var(--texte-doux);
+	opacity: 0.5;
+}
+
+.mois-bulletins button.complet {
+	background: color-mix(in srgb, var(--accent) 16%, transparent);
+	color: var(--accent-fonce);
+}
+
+.mois-bulletins button.absent {
+	background: color-mix(in srgb, var(--danger) 18%, transparent);
+	color: var(--danger);
+}
+
+.mois-bulletins button.incomplet {
+	border: 2px dashed var(--danger);
+	background: transparent;
+	color: var(--danger);
+}
+
+.mois-bulletins button[aria-pressed="true"] {
+	outline: 3px solid var(--texte);
+	outline-offset: 1px;
+}
+
+.a-completer,
+.montants-salaire {
+	margin: 10px 0;
+}
+
+.a-completer > summary,
+.montants-salaire > summary {
+	padding: 10px 0;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.a-completer > div {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.a-completer button {
+	min-height: 40px;
+	padding: 0 12px;
+	font-size: 14px;
+}
+
+.jours-manquants,
+.entete-bulletin,
+.actions-bulletin {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 4px 12px;
+}
+
+.jours-manquants {
+	padding: 10px 12px;
+	margin-bottom: 8px;
+	border-radius: var(--rayon);
+	background: color-mix(in srgb, var(--danger) 12%, transparent);
+	font-weight: 600;
+}
+
+.jours-manquants.attendu {
+	background: var(--surface-2);
+	font-weight: 400;
+}
+
+.bulletin + .bulletin {
+	margin-top: 16px;
+}
+
+.entete-bulletin .detail {
+	display: block;
+}
+
+.entete-bulletin .montant {
+	font-size: 20px;
+}
+
+.actions-bulletin a {
+	color: var(--accent-fonce);
+	font-weight: 600;
+}
+
+.bulletin .case-validee {
+	min-height: 44px;
+	margin: 0;
+}
+
+.apercu-bulletin {
+	width: 100%;
+	height: min(70vh, 640px);
+	border: 1px solid var(--bord);
+	border-radius: 10px;
+	background: #fff;
+}
+
+@media (min-width: 700px) {
+	.mois-bulletins {
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+	}
+}
+
+.choix-bulletin {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+.choix-bulletin span {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	font-weight: 600;
+	font-size: 14px;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.choix-bulletin .bouton-icone {
+	border: 1px solid var(--bord);
+	border-radius: 50%;
+	background: var(--surface);
+}
+
+.case-validee {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 12px;
+}
