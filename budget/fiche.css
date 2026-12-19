@@ -5,6 +5,17 @@
 	width: min(880px, calc(100vw - 24px));
 }
 
+.tuile.forte {
+	border-color: var(--entete);
+	background: var(--entete);
+	color: #fff;
+}
+
+.tuile.forte .libelle {
+	color: inherit;
+	opacity: 0.85;
+}
+
 .tuile.du-mois {
 	margin: 12px 0 4px;
 }
@@ -23,6 +34,10 @@
 
 .entete-historique .filtres {
 	margin: 4px 0 10px;
+}
+
+.defilement {
+	overflow-x: auto;
 }
 
 /* Frise : les mois, les périodes en barres, le montant de chaque mois */

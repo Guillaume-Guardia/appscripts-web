@@ -22,16 +22,9 @@
 	--entete: #1c3a2b;
 }
 
-/* Toute la largeur d'un grand écran : les comptes (ou les personnes) en colonnes. */
+/* Toute la largeur d'un grand écran */
 main {
 	max-width: 1280px;
-}
-
-.groupes {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
-	gap: 0 20px;
-	align-items: start;
 }
 
 /* La place du bouton flottant, sous le dernier élément. */
@@ -54,32 +47,17 @@ main {
 	color: var(--texte-doux);
 }
 
-.ligne-carte {
-	display: flex;
-	align-items: center;
-	width: 100%;
-	margin-bottom: 10px;
-}
-
 .montant {
 	padding: 0 4px;
 	font-weight: 600;
 	font-variant-numeric: tabular-nums;
 }
 
-.tuiles {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-	gap: 10px;
-	margin-bottom: 12px;
-}
-
 .tuile {
 	padding: 12px 14px;
 }
 
-.tuile .libelle,
-.tuile .precision {
+.tuile .libelle {
 	font-size: 13px;
 	color: var(--texte-doux);
 }
@@ -105,16 +83,6 @@ main {
 	font-weight: 600;
 	color: var(--texte-doux);
 	cursor: pointer;
-}
-
-/* Titre d'une catégorie ou d'une personne, avec son total du mois */
-.titre-groupe {
-	display: flex;
-	justify-content: space-between;
-	gap: 8px;
-	margin: 16px 4px 8px;
-	font-size: 15px;
-	color: var(--texte-doux);
 }
 
 /* Mois affiché, entre ses deux flèches */
