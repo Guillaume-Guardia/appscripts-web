@@ -1,5 +1,5 @@
-/* Onglet Comptes : la carte d'un compte (pastille de la banque, haut cliquable pour le modifier,
-   lien de connexion à la banque) et la fenêtre « Modifier le compte ». */
+/* Onglet Comptes : la pastille de la banque, le lien de connexion et la fenêtre « Modifier le
+   compte ». */
 
 .pastille-banque {
 	display: inline-flex;
@@ -30,42 +30,13 @@
 	font-size: 16px;
 }
 
-.entete-compte {
-	display: flex;
-	width: 100%;
-	align-items: center;
-	gap: 14px;
-	padding: 4px 0 8px;
-	border: 0;
-	background: transparent;
-	color: inherit;
-	font: inherit;
-	text-align: left;
-	cursor: pointer;
-}
-
-.modifier-compte {
-	padding: 4px 10px;
-	border-radius: 8px;
-	color: var(--texte-doux);
-	font-size: 14px;
-	font-weight: 600;
-}
-
-.entete-compte:hover .modifier-compte,
-.entete-compte:focus-visible .modifier-compte {
-	background: color-mix(in srgb, var(--accent) 14%, transparent);
-	color: var(--accent-fonce);
-}
-
 .se-connecter {
 	display: inline-flex;
 	min-height: 40px;
 	align-items: center;
 	padding: 0 14px;
-	margin: 4px 0;
 	border: 1px solid var(--bord);
-	border-radius: 10px;
+	border-radius: 999px;
 	color: var(--accent-fonce);
 	font-weight: 600;
 	text-decoration: none;

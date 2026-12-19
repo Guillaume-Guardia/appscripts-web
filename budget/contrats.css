@@ -14,62 +14,11 @@
 	margin-bottom: 12px;
 }
 
-.entreprises {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
-	gap: 12px;
-	align-items: start;
-}
-
-.carte.entreprise {
-	overflow: hidden;
-	padding: 0;
-	margin: 0;
-}
-
-.entreprise summary {
-	display: flex;
-	align-items: center;
-	gap: 12px;
-	min-height: 48px;
-	padding: 14px 16px;
-	list-style: none;
-	cursor: pointer;
-}
-
-.entreprise summary::-webkit-details-marker {
-	display: none;
-}
-
-.entreprise summary:hover {
-	background: var(--surface-2);
-}
-
-.entreprise details[open] > summary .chevron,
-.entreprise[open] > summary > .chevron {
-	transform: rotate(90deg);
-}
-
-/* Le chiffre qui compte, à droite du titre d'une carte, et ce qu'il est dessous */
-.chiffre-carte {
-	font-size: 22px;
-	font-weight: 700;
-	line-height: 1.15;
-	text-align: right;
-	white-space: nowrap;
-	font-variant-numeric: tabular-nums;
-}
-
-.chiffre-carte .detail {
-	display: block;
-	font-weight: 400;
-}
-
 .contrat-entreprise {
 	border-top: 1px solid var(--bord);
 }
 
-.contrat-entreprise > summary {
+.depliable > .contrat-entreprise > summary {
 	padding: 10px 16px;
 }
 
@@ -94,15 +43,8 @@
 	padding-left: 0;
 }
 
-.actions-contrat {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 8px;
-	margin-top: 12px;
-}
-
 @media (min-width: 700px) {
-	.contrat-entreprise > summary,
+	.depliable > .contrat-entreprise > summary,
 	.detail-contrat {
 		padding-left: 72px;
 	}
