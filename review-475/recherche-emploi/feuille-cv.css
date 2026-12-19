@@ -1,0 +1,114 @@
+/* La feuille A4 du CV (aperçu et PDF) : couleurs fixes, quel que soit le thème. L'API
+   la convertit en PDF avec ce seul fichier (src/features/export-pdf.ts) : rien ne doit venir d'une
+   autre feuille de style. Arial, et des tableaux plutôt que flexbox : la conversion d'Apps Script
+   les rend comme l'aperçu. */
+.feuille-cv {
+	box-sizing: border-box;
+	width: 210mm;
+	min-height: 297mm;
+	padding: 14mm 16mm;
+	background: #fff;
+	color: #1d2a2c;
+	font:
+		10.5pt / 1.4 Arial,
+		Helvetica,
+		sans-serif;
+	box-shadow: 0 2px 10px rgb(0 0 0 / 0.15);
+	print-color-adjust: exact;
+	-webkit-print-color-adjust: exact;
+}
+
+.feuille-cv h1 {
+	margin: 0;
+	font-size: 22pt;
+	line-height: 1.15;
+}
+
+.titre-cv {
+	margin: 2px 0 0;
+	font-size: 13pt;
+	font-weight: 600;
+	color: #8c564b;
+}
+
+.contacts-cv {
+	margin: 4px 0 0;
+	color: #5d6b6c;
+	overflow-wrap: anywhere;
+}
+
+.resume-cv {
+	margin: 10px 0 0;
+	white-space: pre-line;
+}
+
+.feuille-cv h2 {
+	margin: 14px 0 6px;
+	padding-bottom: 2px;
+	border-bottom: 1.5px solid #8c564b;
+	font-size: 12pt;
+	line-height: 1.2;
+	color: #8c564b;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	break-after: avoid;
+}
+
+.bloc-cv {
+	margin-bottom: 8px;
+	break-inside: avoid;
+}
+
+.entete-bloc-cv {
+	display: table;
+	width: 100%;
+}
+
+.entete-bloc-cv h3 {
+	display: table-cell;
+	margin: 0;
+	font-size: 11pt;
+	line-height: 1.2;
+}
+
+.entete-bloc-cv .periode-cv {
+	display: table-cell;
+	padding-left: 12px;
+	text-align: right;
+}
+
+.periode-cv,
+.lieu-cv {
+	color: #5d6b6c;
+	white-space: nowrap;
+}
+
+.lieu-cv {
+	margin: 0;
+}
+
+.bloc-cv ul {
+	margin: 2px 0 0;
+	padding-left: 16px;
+}
+
+.competences-cv {
+	display: table;
+	margin: 0;
+}
+
+.competences-cv div {
+	display: table-row;
+}
+
+.competences-cv dt {
+	display: table-cell;
+	width: 30mm;
+	padding-right: 8px;
+	font-weight: 600;
+}
+
+.competences-cv dd {
+	display: table-cell;
+	margin: 0;
+}

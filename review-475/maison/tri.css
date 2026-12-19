@@ -1,0 +1,60 @@
+/* Onglet Tri : groupe, progression, duel entre deux objets, fin du classement. */
+
+#contenu-tri .filtres {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.entete-tri {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.consigne-duel {
+	margin: 0 0 10px;
+	font-weight: 600;
+	text-align: center;
+}
+
+.duel {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+	align-items: stretch;
+	gap: 8px;
+}
+
+.carte-duel {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	padding: 16px 10px;
+	min-height: 160px;
+	text-align: center;
+	color: inherit;
+}
+
+.carte-duel .miniature {
+	width: 96px;
+	height: 96px;
+}
+
+.contre {
+	align-self: center;
+	color: var(--texte-doux);
+}
+
+.fin-tri {
+	display: grid;
+	gap: 6px;
+}
+
+.actions-tri {
+	justify-content: stretch;
+}
+
+.actions-tri button {
+	flex: 1;
+}

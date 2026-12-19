@@ -1,0 +1,75 @@
+/* Cartes dépliables (onglets Comptes et Contrats) : repliées sur leur titre et le chiffre qui
+   compte, le reste au clic. */
+
+.cartes-depliables {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+	gap: 12px;
+	align-items: start;
+}
+
+.carte.depliable {
+	overflow: hidden;
+	padding: 0;
+	margin: 0;
+}
+
+.depliable > summary,
+.depliable > details > summary {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 12px;
+	min-height: 48px;
+	padding: 14px 16px;
+	list-style: none;
+	cursor: pointer;
+}
+
+.depliable > summary::-webkit-details-marker,
+.depliable > details > summary::-webkit-details-marker {
+	display: none;
+}
+
+.depliable > summary:hover,
+.depliable > details > summary:hover {
+	background: var(--surface-2);
+}
+
+.depliable details[open] > summary .chevron,
+.depliable[open] > summary > .chevron {
+	transform: rotate(90deg);
+}
+
+/* Le chiffre qui compte, à droite du titre d'une carte, et ce qu'il est dessous */
+.chiffre-carte {
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1.15;
+	text-align: right;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+.chiffre-carte .detail {
+	display: block;
+	font-weight: 400;
+}
+
+.chiffre-carte.ecart,
+.resume-solde .ecart {
+	color: var(--danger);
+}
+
+.detail-carte {
+	padding: 12px 16px 14px;
+	border-top: 1px solid var(--bord);
+}
+
+.actions-carte {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-top: 12px;
+}
