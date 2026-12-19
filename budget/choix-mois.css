@@ -1,0 +1,59 @@
+/* Choix d'un mois dans une grille (ajout d'un bulletin, montant prévu). */
+
+.choix-mois-paie {
+	padding: 0;
+	border: 0;
+	margin: 12px 0 0;
+}
+
+.choix-mois-paie legend {
+	font-weight: 600;
+}
+
+.choix-annee {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+}
+
+.choix-annee .bouton-icone {
+	font-size: 22px;
+}
+
+.grille-mois {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 6px;
+}
+
+.grille-mois button {
+	display: grid;
+	min-height: 54px;
+	padding: 4px 0;
+	place-content: center;
+	border: 1px solid var(--bord);
+	border-radius: 10px;
+	font-size: 13px;
+	line-height: 1.3;
+}
+
+.grille-mois strong {
+	font-size: 15px;
+}
+
+.grille-mois button.complet {
+	border-color: transparent;
+	background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.grille-mois :is(.absent, .incomplet) {
+	border: 1px dashed var(--danger);
+	color: var(--danger);
+}
+
+.grille-mois button[aria-pressed="true"] {
+	border: 1px solid var(--accent);
+	background: var(--accent);
+	color: var(--sur-accent);
+}
