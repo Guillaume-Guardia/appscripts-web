@@ -190,3 +190,23 @@
 	right: 0;
 	left: auto;
 }
+
+/* Le détail d'un mois au survol, ici et sur le graphe des soldes */
+.bulle-survol {
+	position: absolute;
+	top: 28px;
+	display: flex;
+	flex-direction: column;
+	padding: 6px 10px;
+	border: 1px solid var(--bord);
+	border-radius: 8px;
+	background: var(--surface);
+	box-shadow: var(--ombre);
+	transform: translateX(-50%);
+	pointer-events: none;
+	white-space: nowrap;
+}
+
+.bulle-survol strong {
+	font-size: 15px;
+}

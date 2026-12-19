@@ -1,127 +1,387 @@
-/* Fiche d'un poste : le montant du mois, puis son montant mois par mois, en frise (un an ou moins)
-   ou en graphe (au-delà, graphe.css). */
+/* Fiche d'un poste : le calendrier de toutes les années (grand écran) ou une ligne par mois
+   (téléphone), le statut des mois, les montants prévus d'un salaire et le menu « ⋯ ». */
 
 .dialogue-fiche {
 	width: min(880px, calc(100vw - 24px));
 }
 
-.tuile.forte {
-	border-color: var(--entete);
-	background: var(--entete);
-	color: #fff;
+.fiche,
+.choix-du-mois {
+	--attente: #7a4d00;
+	--attente-fond: #ffe2a8;
 }
 
-.tuile.forte .libelle {
-	color: inherit;
-	opacity: 0.85;
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) :is(.fiche, .choix-du-mois) {
+		--attente: #ffd48a;
+		--attente-fond: #57400f;
+	}
 }
 
-.tuile.du-mois {
-	margin: 12px 0 4px;
+:root[data-theme="dark"] :is(.fiche, .choix-du-mois) {
+	--attente: #ffd48a;
+	--attente-fond: #57400f;
 }
 
-.entete-historique {
+.entete-fiche {
 	display: flex;
-	flex-wrap: wrap;
+	align-items: flex-start;
 	justify-content: space-between;
-	align-items: center;
-	gap: 4px 12px;
+	gap: 8px;
 }
 
-.entete-historique .detail {
-	margin: 0;
+.budget-fiche {
+	margin: 8px 0 12px;
 }
 
-.entete-historique .filtres {
-	margin: 4px 0 10px;
+.fiche .contrat {
+	margin-bottom: 14px;
 }
 
-.defilement {
-	overflow-x: auto;
+.menu-fiche {
+	position: relative;
+	flex-shrink: 0;
 }
 
-/* Frise : les mois, les périodes en barres, le montant de chaque mois */
-.frise {
+.menu-fiche > summary {
 	display: grid;
-	gap: 6px 3px;
+	width: 44px;
+	height: 44px;
+	place-items: center;
+	border: 1px solid var(--bord);
+	border-radius: 50%;
+	font-size: 20px;
+	list-style: none;
+	cursor: pointer;
+}
+
+.menu-fiche > summary::-webkit-details-marker {
+	display: none;
+}
+
+.menu-fiche > div {
+	position: absolute;
+	top: 50px;
+	right: 0;
+	z-index: 2;
+	display: grid;
+	width: 240px;
+	padding: 6px;
+	border: 1px solid var(--bord);
+	border-radius: var(--rayon);
+	background: var(--surface);
+	box-shadow: var(--ombre);
+}
+
+.menu-fiche button {
+	min-height: 44px;
+	border: 0;
+	border-radius: 10px;
+	background: none;
+	text-align: left;
+}
+
+/* Filtres sur une ligne, qui défile quand elle déborde */
+.filtres.defilants {
+	min-width: 0;
+	flex-wrap: nowrap;
+	overflow-x: auto;
+	padding: 3px;
+	margin: 0 -3px 9px;
+}
+
+.filtres.defilants button {
+	flex-shrink: 0;
+}
+
+/* Grand écran : une ligne par année */
+.calendrier-annees {
+	width: 100%;
+	table-layout: fixed;
+	border-spacing: 2px;
 	font-size: 13px;
 	font-variant-numeric: tabular-nums;
 }
 
-.mois-frise,
-.montant-frise {
-	text-align: center;
+.calendrier-annees th {
+	padding: 2px 0;
 	color: var(--texte-doux);
+	font-weight: 400;
+}
+
+.calendrier-annees th:first-child {
+	width: 48px;
+	text-align: left;
+}
+
+.calendrier-annees th:last-child {
+	width: 76px;
+	text-align: right;
+}
+
+.calendrier-annees tbody th {
+	color: var(--texte);
+	font-size: 15px;
+	font-weight: 700;
+}
+
+.calendrier-annees td {
+	padding: 0;
+}
+
+.calendrier-annees .total {
+	font-size: 14px;
+	font-weight: 700;
+	text-align: right;
 	white-space: nowrap;
 }
 
-.mois-frise {
-	padding: 3px 0;
-	border-radius: 6px;
-}
-
-.mois-frise.affiche {
-	background: var(--texte);
-	color: var(--surface);
-	font-weight: 700;
-}
-
-.montant-frise.affiche {
-	color: var(--texte);
-	font-weight: 700;
-}
-
-.barre-frise {
-	overflow: hidden;
-	padding: 8px 10px;
+.calendrier-annees button {
+	width: 100%;
+	min-height: 44px;
+	padding: 0;
+	border: 1px solid transparent;
 	border-radius: 8px;
-	font-weight: 600;
-	text-overflow: ellipsis;
-	white-space: nowrap;
-}
-
-.barre-frise.continue-avant {
-	border-top-left-radius: 0;
-	border-bottom-left-radius: 0;
-}
-
-.barre-frise.continue-apres {
-	border-top-right-radius: 0;
-	border-bottom-right-radius: 0;
-}
-
-.barre-frise.passee {
-	background: var(--surface-2);
 	color: var(--texte);
+	font-size: inherit;
 }
 
-.barre-frise.affichee {
+.calendrier-annees button:is(.complet, .passe) {
+	background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.calendrier-annees button.a-verifier {
+	background: var(--attente-fond);
+	color: var(--attente);
+	font-weight: 600;
+}
+
+.calendrier-annees :is(.absent, .incomplet) {
+	border: 1px dashed var(--danger);
+	background: transparent;
+	color: var(--danger);
+}
+
+.calendrier-annees button:is(.attendu, .prevu) {
+	border: 1px dashed var(--texte-doux);
+	background: transparent;
+}
+
+.calendrier-annees button.nouveau {
 	background: var(--accent);
-	color: var(--sur-accent, #fff);
+	color: var(--sur-accent);
+	font-weight: 600;
 }
 
-.barre-frise.prevue {
-	outline: 1px dashed var(--accent);
-	outline-offset: -1px;
-	background: color-mix(in srgb, var(--accent) 12%, transparent);
-	color: var(--accent-fonce);
-}
-
-/* Périodes : passées en retrait, prévues marquées, les plus anciennes repliées */
-.periodes li.passee {
+.calendrier-annees button.en-retrait {
+	background: transparent;
 	color: var(--texte-doux);
 }
 
-.badge-mois.prevue {
-	outline: 1px dashed var(--accent);
-	background: transparent;
-	color: var(--accent-fonce);
+.calendrier-annees button[aria-pressed="true"] {
+	outline: 3px solid var(--texte);
+	outline-offset: -1px;
 }
 
-.periodes-anciennes > summary {
-	padding: 10px 4px;
+.detail-mois {
+	padding: 12px 14px;
+	border-radius: var(--rayon);
+	background: var(--fond);
+}
+
+section.detail-mois {
+	margin-top: 12px;
+}
+
+.entete-mois-choisi {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.entete-mois-choisi h3 {
+	margin: 0;
+	font-size: 18px;
+}
+
+.entete-mois-choisi .montant {
+	margin-left: auto;
+	font-size: 20px;
+}
+
+.bulletin-du-mois > .detail {
+	margin: 0 0 8px;
+}
+
+.bulletin-du-mois .apercu-bulletin {
+	margin-top: 8px;
+}
+
+@media (max-width: 699px) {
+	.boutons-bulletin a {
+		flex-basis: 100%;
+	}
+}
+
+.periode-du-mois {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.periode-du-mois + .periode-du-mois {
+	margin-top: 12px;
+}
+
+.periode-du-mois p {
+	width: 100%;
+	margin: 4px 0 0;
+}
+
+.periode-du-mois .detail {
+	display: block;
+}
+
+:is(.detail-mois, .bulletin-du-mois) button {
+	min-height: 40px;
+	padding: 0 14px;
+	font-size: 14px;
+}
+
+.statut-mois {
+	justify-self: start;
+	padding: 1px 8px;
+	border: 1px solid transparent;
+	border-radius: 999px;
+	color: var(--accent-fonce);
+	font-size: 13px;
+	white-space: nowrap;
+}
+
+.statut-mois.nouveau {
+	background: color-mix(in srgb, var(--accent) 16%, transparent);
+	font-weight: 600;
+}
+
+.statut-mois.a-verifier {
+	background: var(--attente-fond);
+	color: var(--attente);
+	font-weight: 600;
+}
+
+.statut-mois:is(.absent, .incomplet) {
+	background: color-mix(in srgb, var(--danger) 14%, transparent);
+	color: var(--danger);
+	font-weight: 600;
+}
+
+.statut-mois:is(.attendu, .prevu, .hors) {
+	border: 1px dashed var(--texte-doux);
+	color: var(--texte-doux);
+}
+
+/* Téléphone : le bilan, puis une ligne par mois */
+.bilan-annee {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 18px;
+	margin: 0 0 12px;
+}
+
+.bilan-annee dt {
+	color: var(--texte-doux);
+	font-size: 13px;
+}
+
+.bilan-annee dd {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.liste-mois {
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+.liste-mois > li {
+	border-top: 1px solid var(--bord);
+}
+
+.liste-mois .detail-mois {
+	margin-bottom: 10px;
+}
+
+.ligne-mois {
+	display: grid;
+	grid-template-columns: 84px minmax(0, 1fr) auto 82px;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	min-height: 46px;
+	padding: 4px 0;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	font-size: 15px;
+	text-align: left;
+}
+
+.ligne-mois.annee {
+	grid-template-columns: 1fr auto 108px;
+}
+
+.ligne-mois .montant {
+	padding: 0;
+	font-weight: 400;
+	white-space: nowrap;
+}
+
+.mois-suivants {
+	width: 100%;
+	min-height: 46px;
+	border: 0;
+	background: none;
+	color: var(--accent-fonce);
 	font-size: 14px;
 	font-weight: 600;
-	color: var(--accent-fonce);
-	cursor: pointer;
+}
+
+.jauge-mois > span {
+	display: block;
+	height: 10px;
+	border-radius: 5px;
+	background: var(--accent);
+}
+
+.jauge-mois > .a-verifier {
+	background: #d99a1c;
+}
+
+.jauge-mois > :is(.absent, .incomplet, .attendu, .prevu) {
+	border: 1px dashed var(--danger);
+	background: none;
+}
+
+.jauge-mois > :is(.attendu, .prevu) {
+	border-color: var(--texte-doux);
+}
+
+.montants-prevus {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 14px 0 0;
+	color: var(--texte-doux);
+	font-size: 14px;
+}
+
+.montants-prevus button {
+	min-height: 40px;
+	padding: 0 12px;
+	color: var(--texte);
+	font-size: 14px;
 }

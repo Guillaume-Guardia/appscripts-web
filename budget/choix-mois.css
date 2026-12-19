@@ -1,12 +1,12 @@
 /* Choix d'un mois dans une grille (ajout d'un bulletin, montant prévu). */
 
-.choix-mois-paie {
+.choix-du-mois {
 	padding: 0;
 	border: 0;
 	margin: 12px 0 0;
 }
 
-.choix-mois-paie legend {
+.choix-du-mois legend {
 	font-weight: 600;
 }
 
