@@ -112,6 +112,10 @@
 	font-weight: 400;
 }
 
+.autre-bulletin {
+	margin-top: 12px;
+}
+
 .bulletin + .bulletin {
 	margin-top: 16px;
 }
