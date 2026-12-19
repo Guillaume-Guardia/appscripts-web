@@ -20,6 +20,11 @@
 	font-size: 14px;
 }
 
+/* Ce que le compte a avancé : sur sa propre ligne */
+.avance-solde {
+	flex-basis: 100%;
+}
+
 .rattrapage-compte {
 	display: flex;
 	width: 100%;
