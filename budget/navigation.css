@@ -49,6 +49,23 @@
 	white-space: nowrap;
 }
 
+/* Ajouter : un « + » rond, au bord droit du contenu */
+.bouton-flottant.rond {
+	right: max(16px, calc(50vw - 624px));
+	/* Sous l'en-tête (10), dont le menu descend jusqu'à lui sur un écran bas */
+	z-index: 5;
+	width: 60px;
+	height: 60px;
+	padding: 0;
+	justify-content: center;
+	border-radius: 50%;
+}
+
+.bouton-flottant.rond svg {
+	width: 28px;
+	height: 28px;
+}
+
 @media (max-width: 699px) {
 	.onglets {
 		position: fixed;

@@ -1,12 +1,6 @@
 /* Onglet Comptes : la carte d'un compte (pastille de la banque, haut cliquable pour le modifier,
    lien de connexion à la banque) et la fenêtre « Modifier le compte ». */
 
-.actions-comptes {
-	display: flex;
-	justify-content: flex-end;
-	margin-bottom: 10px;
-}
-
 .pastille-banque {
 	display: inline-flex;
 	width: 44px;
