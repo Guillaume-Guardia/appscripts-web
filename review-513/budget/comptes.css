@@ -1,0 +1,66 @@
+/* La pastille d'une banque et la fenêtre « Modifier le compte ». */
+
+.pastille-banque {
+	display: inline-flex;
+	width: 36px;
+	height: 36px;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	border-radius: 9px;
+	color: #fff;
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+}
+
+.pastille-banque.longue {
+	font-size: 12px;
+}
+
+.pastille-banque.grande {
+	width: 56px;
+	height: 56px;
+	border-radius: 14px;
+	font-size: 20px;
+}
+
+.pastille-banque.grande.longue {
+	font-size: 16px;
+}
+
+/* Fenêtre « Modifier le compte » : l'aperçu de la pastille et le choix de sa couleur */
+.apercu-compte {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-bottom: 6px;
+}
+
+.couleurs-compte {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	padding: 0;
+	border: 0;
+	margin: 12px 0 4px;
+}
+
+.couleurs-compte legend,
+.dialogue .choix-repartition legend {
+	padding: 0 0 6px;
+	font-weight: 600;
+}
+
+.couleurs-compte button {
+	width: 40px;
+	height: 40px;
+	border: 0;
+	border-radius: 10px;
+	cursor: pointer;
+}
+
+.couleurs-compte button[aria-pressed="true"] {
+	outline: 3px solid var(--texte);
+	outline-offset: 2px;
+}
