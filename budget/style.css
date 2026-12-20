@@ -1,9 +1,17 @@
 /* Styles propres à Budget ; le reste est dans ../shared/base.css. */
 
 :root {
+	--fond: #f3f5f4;
+	--surface: #ffffff;
+	--surface-2: #e1e7e4;
+	--texte: #1b2523;
+	--texte-doux: #56635f;
+	--bord: #dde3e0;
 	--accent: #2d6a4f;
 	--accent-fonce: #1f4d38;
 	--entete: #2d6a4f;
+	/* Ce qui est choisi : l'onglet, la ligne dont la fiche est à côté */
+	--choisi: #e1ece6;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -12,6 +20,7 @@
 		--accent-fonce: #b7e4c9;
 		--sur-accent: #0f2419;
 		--entete: #1c3a2b;
+		--choisi: #24392f;
 	}
 }
 
@@ -20,26 +29,12 @@
 	--accent-fonce: #b7e4c9;
 	--sur-accent: #0f2419;
 	--entete: #1c3a2b;
+	--choisi: #24392f;
 }
 
 /* Toute la largeur d'un grand écran */
 main {
 	max-width: 1280px;
-}
-
-/* La place du bouton flottant, sous le dernier élément. */
-.liste {
-	padding-bottom: 76px;
-}
-
-.carte h3 {
-	margin: 0;
-	font-size: 16px;
-	overflow-wrap: anywhere;
-}
-
-.carte p {
-	margin: 2px 0 0;
 }
 
 .detail {
@@ -48,62 +43,9 @@ main {
 }
 
 .montant {
-	padding: 0 4px;
+	white-space: nowrap;
 	font-weight: 600;
 	font-variant-numeric: tabular-nums;
-}
-
-.tuile {
-	padding: 12px 14px;
-}
-
-.tuile .libelle {
-	font-size: 13px;
-	color: var(--texte-doux);
-}
-
-.tuile .valeur {
-	font-size: 22px;
-	font-weight: 700;
-	font-variant-numeric: tabular-nums;
-}
-
-.texte-carte {
-	flex: 1;
-	min-width: 0;
-}
-
-.montant.positif {
-	color: var(--accent);
-}
-
-.hors-mois > summary {
-	margin: 20px 4px 4px;
-	font-size: 15px;
-	font-weight: 600;
-	color: var(--texte-doux);
-	cursor: pointer;
-}
-
-/* Mois affiché, entre ses deux flèches */
-.choix-mois {
-	display: flex;
-	max-width: 480px;
-	margin-right: auto;
-	margin-left: auto;
-	align-items: center;
-	justify-content: space-between;
-	margin-bottom: 8px;
-}
-
-.choix-mois h2 {
-	margin: 0;
-	font-size: 17px;
-	text-transform: capitalize;
-}
-
-.choix-mois .bouton-icone {
-	font-size: 22px;
 }
 
 /* Choix en pastilles : la répartition d'un compte, la durée d'un rattrapage */

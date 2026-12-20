@@ -1,7 +1,7 @@
 {
 	"name": "Budget",
 	"short_name": "Budget",
-	"description": "Le budget du mois, ses transactions et leur historique, les virements à programmer.",
+	"description": "Ce qu'il y a à faire ce mois-ci, banque par banque : virements, soldes et bulletins.",
 	"lang": "fr",
 	"id": "./",
 	"start_url": "./",

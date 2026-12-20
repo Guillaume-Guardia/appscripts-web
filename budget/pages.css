@@ -1,0 +1,469 @@
+/* Les pages : cartes, lignes, titres et navigation entre deux flèches (composants/pages.tsx), liste
+   d'un onglet et fiche ; menu en bas sur téléphone (sur ordinateur : ordinateur.css). */
+
+.panneau {
+	min-width: 0;
+	font-size: 17px;
+	line-height: 1.35;
+	font-variant-numeric: tabular-nums;
+}
+
+.page,
+.colonne-liste,
+.colonne-fiche,
+.fiche,
+.blocs-depense {
+	display: flex;
+	min-width: 0;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.panneau h1 {
+	font-size: 30px;
+	line-height: 1.15;
+	overflow-wrap: anywhere;
+}
+
+.panneau h2 {
+	font-size: 19px;
+	overflow-wrap: anywhere;
+}
+
+.panneau .detail,
+.panneau .manque {
+	font-size: 15px;
+}
+
+.valeur .manque,
+.plus-tard > .manque,
+.phrase-reste .manque {
+	font-size: inherit;
+}
+
+.tete-page {
+	padding: 4px;
+}
+
+.tete-page .detail {
+	margin: 6px 0 0;
+	font-size: 17px;
+}
+
+.tete-page .detail strong {
+	color: var(--texte);
+}
+
+.icone {
+	width: 20px;
+	height: 20px;
+	flex-shrink: 0;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* Cartes */
+.bloc {
+	min-width: 0;
+	padding: 4px 16px;
+	border-radius: 16px;
+	background: var(--surface);
+}
+
+.bloc > p {
+	margin: 0 0 10px;
+}
+
+.titre-bloc {
+	display: flex;
+	min-height: 56px;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.titre-bloc h2 {
+	min-width: 0;
+	flex: 1;
+}
+
+.titre-bloc h2 .detail {
+	display: block;
+	margin-top: 2px;
+	font-weight: 400;
+}
+
+.depliable > summary,
+.autres-actions > summary {
+	display: flex;
+	min-height: 56px;
+	align-items: center;
+	gap: 10px;
+	list-style: none;
+	cursor: pointer;
+}
+
+.depliable > summary::-webkit-details-marker,
+.autres-actions > summary::-webkit-details-marker {
+	display: none;
+}
+
+.depliable > summary > h2,
+.depliable > summary > .texte-ligne {
+	min-width: 0;
+	flex: 1;
+}
+
+.depliable > summary .montant {
+	font-size: 19px;
+}
+
+.chevron {
+	width: 20px;
+	height: 20px;
+	flex-shrink: 0;
+	fill: none;
+	stroke: var(--texte-doux);
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	transition: transform 0.15s;
+}
+
+[open] > summary > .chevron,
+[aria-expanded="true"] > .chevron {
+	transform: rotate(180deg);
+}
+
+.autres-actions > summary {
+	min-height: 52px;
+	justify-content: space-between;
+	border-top: 1px solid var(--bord);
+	color: var(--accent);
+	font-weight: 600;
+}
+
+/* Lignes */
+.ligne,
+.valeur {
+	display: flex;
+	width: 100%;
+	min-height: 52px;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 8px 0;
+	border: 0;
+	border-top: 1px solid var(--bord);
+	border-radius: 0;
+	background: transparent;
+	color: var(--texte);
+	text-align: left;
+}
+
+.bloc > :is(.ligne, .valeur, .lien-bloc):first-child {
+	border-top: 0;
+}
+
+.ligne > .icone {
+	color: var(--texte-doux);
+}
+
+.texte-ligne {
+	display: flex;
+	min-width: 0;
+	flex: 1;
+	flex-direction: column;
+	overflow-wrap: anywhere;
+}
+
+.texte-ligne > strong {
+	font-weight: 600;
+}
+
+.valeur > :last-child:not(button) {
+	text-align: right;
+	overflow-wrap: anywhere;
+}
+
+.valeur > .montant {
+	font-weight: inherit;
+}
+
+.valeur.forte {
+	font-weight: 700;
+}
+
+.valeur > .bouton-icone {
+	margin-right: -12px;
+	font-size: 22px;
+}
+
+.manque {
+	color: var(--danger);
+	font-weight: 600;
+}
+
+.pret {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--accent);
+	font-weight: 600;
+}
+
+/* Boutons */
+.lien-bloc,
+.lien-page {
+	display: block;
+	width: 100%;
+	min-height: 50px;
+	padding: 8px 0;
+	border: 0;
+	border-top: 1px solid var(--bord);
+	border-radius: 0;
+	background: transparent;
+	color: var(--accent);
+	font-weight: 600;
+	text-align: left;
+}
+
+.lien-page {
+	border-top: 0;
+	text-align: center;
+}
+
+.bouton-lien {
+	min-height: 44px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--accent);
+	font-weight: 600;
+	text-decoration: underline;
+}
+
+.panneau .bouton-principal,
+.ouvrir,
+.actions-poste button {
+	min-height: 46px;
+	padding: 0 16px;
+	border-radius: 12px;
+	font-weight: 600;
+}
+
+.ouvrir,
+.actions-poste button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: 1.5px solid currentColor;
+	background: transparent;
+	color: var(--accent);
+	font-size: 16px;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.titre-bloc .ouvrir {
+	min-height: 42px;
+}
+
+.actions-poste button.danger {
+	color: var(--danger);
+}
+
+.boutons-fiche,
+.actions-poste {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	padding: 4px 0 12px;
+}
+
+:is(.boutons-fiche, .actions-poste) > * {
+	flex: 1;
+}
+
+/* Un mois ou une année, entre deux flèches */
+.fleches {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.titre-bloc .fleches {
+	margin-right: -12px;
+}
+
+.fleches .bouton-icone:disabled {
+	opacity: 0.3;
+}
+
+/* À faire */
+.tete-a-faire .fleches {
+	margin: -8px -8px 6px;
+	text-transform: capitalize;
+}
+
+.tete-a-faire h1 {
+	padding: 4px;
+}
+
+.cartes-a-faire {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.tache {
+	display: flex;
+	width: 100%;
+	min-height: 66px;
+	align-items: center;
+	gap: 14px;
+	padding: 8px 0;
+	border: 0;
+	border-top: 1px solid var(--bord);
+	border-radius: 0;
+	background: transparent;
+	color: var(--texte);
+	text-align: left;
+}
+
+.tache strong {
+	font-size: 18px;
+}
+
+.case-tache {
+	display: grid;
+	width: 28px;
+	height: 28px;
+	flex-shrink: 0;
+	place-items: center;
+	border: 2px solid var(--texte-doux);
+	border-radius: 8px;
+}
+
+.tache.faite {
+	color: var(--texte-doux);
+}
+
+.tache.faite strong {
+	text-decoration: line-through;
+}
+
+.tache.faite .case-tache {
+	border-color: var(--accent);
+	background: var(--accent);
+	color: var(--sur-accent);
+}
+
+.tache.faite .icone {
+	stroke-width: 3;
+}
+
+.phrase-reste {
+	margin: 6px 4px 0;
+}
+
+.panneau .alerte {
+	margin: 0;
+}
+
+.panneau .alerte::first-letter {
+	text-transform: uppercase;
+}
+
+/* Menu : en bas, avec « + » au-dessus de lui */
+.onglets {
+	position: fixed;
+	z-index: 20;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	display: flex;
+	padding: 4px 4px calc(env(safe-area-inset-bottom) + 4px);
+	border-top: 1px solid var(--bord);
+	background: var(--surface);
+}
+
+.onglets button {
+	display: flex;
+	min-width: 0;
+	min-height: 58px;
+	flex: 1;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 3px;
+	padding: 0 4px;
+	border: 0;
+	border-radius: 12px;
+	background: transparent;
+	color: var(--texte-doux);
+	font-size: 15px;
+	font-weight: 500;
+}
+
+.onglets button[aria-selected="true"] {
+	color: var(--accent);
+	font-weight: 700;
+}
+
+.onglets .icone {
+	width: 24px;
+	height: 24px;
+}
+
+.ajouter {
+	position: fixed;
+	/* Sous l'en-tête (10), dont le menu descend jusqu'à lui sur un écran bas */
+	z-index: 5;
+	right: 18px;
+	bottom: calc(env(safe-area-inset-bottom) + 84px);
+	display: grid;
+	width: 60px;
+	height: 60px;
+	padding: 0;
+	place-items: center;
+	border-radius: 50%;
+	box-shadow: 0 4px 12px rgb(0 0 0 / 0.22);
+}
+
+/* Une fiche remplace la liste : rien à y ajouter */
+.ajouter.sous-fiche {
+	display: none;
+}
+
+.ajouter .icone {
+	width: 28px;
+	height: 28px;
+}
+
+.ajouter > span {
+	display: none;
+}
+
+main:has(.cadre) {
+	padding-bottom: calc(env(safe-area-inset-bottom) + 160px);
+}
+
+.retour {
+	display: inline-flex;
+	min-height: 48px;
+	align-items: center;
+	align-self: flex-start;
+	gap: 4px;
+	padding: 0 12px 0 0;
+	border: 0;
+	margin: -10px 0 -14px -2px;
+	background: transparent;
+	color: var(--accent);
+	font-size: 17px;
+	font-weight: 600;
+}

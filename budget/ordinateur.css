@@ -1,0 +1,175 @@
+/* Ordinateur : le menu à gauche, la liste, et à côté d'elle la fiche choisie (même largeur que
+   ORDINATEUR, src/config.ts). */
+
+@media (min-width: 960px) {
+	main:has(.cadre) {
+		padding-bottom: 40px;
+	}
+
+	.cadre {
+		display: grid;
+		align-items: start;
+		gap: 32px;
+		grid-template-columns: 190px minmax(0, 1fr);
+	}
+
+	.menu-onglets {
+		position: sticky;
+		top: 76px;
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+	}
+
+	.onglets {
+		position: static;
+		flex-direction: column;
+		gap: 4px;
+		padding: 0;
+		border: 0;
+		background: transparent;
+	}
+
+	.onglets button {
+		min-height: 50px;
+		flex: none;
+		flex-direction: row;
+		justify-content: flex-start;
+		gap: 12px;
+		padding: 0 14px;
+		color: var(--texte);
+		font-size: 17px;
+	}
+
+	.onglets button:hover {
+		background: var(--surface);
+	}
+
+	.onglets button[aria-selected="true"] {
+		background: var(--choisi);
+	}
+
+	.ajouter,
+	.ajouter.sous-fiche {
+		position: static;
+		display: flex;
+		width: auto;
+		height: auto;
+		min-height: 48px;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		border-radius: 12px;
+		box-shadow: none;
+		font-size: 17px;
+	}
+
+	.ajouter .icone {
+		width: 22px;
+		height: 22px;
+	}
+
+	.ajouter > span {
+		display: inline;
+	}
+
+	.tete-a-faire {
+		display: flex;
+		flex-flow: row-reverse wrap;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.tete-a-faire .fleches {
+		margin: 0;
+	}
+
+	.fleches strong {
+		min-width: 60px;
+		text-align: center;
+	}
+
+	.tete-a-faire .fleches strong {
+		min-width: 150px;
+	}
+
+	.cartes-a-faire {
+		display: block;
+		columns: 2;
+		column-gap: 16px;
+	}
+
+	.cartes-a-faire > .bloc {
+		margin-bottom: 16px;
+		break-inside: avoid;
+	}
+
+	.phrase-reste {
+		font-size: 19px;
+	}
+
+	.liste-et-fiche {
+		display: grid;
+		align-items: start;
+		gap: 24px;
+		grid-template-columns: minmax(280px, 1fr) minmax(0, 2fr);
+	}
+
+	/* La fiche reste à l'écran pendant que la liste défile ; elle défile elle-même si elle dépasse. */
+	.colonne-fiche {
+		position: sticky;
+		top: 76px;
+		max-height: calc(100dvh - 92px);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		scrollbar-gutter: stable;
+		scrollbar-width: thin;
+		border-radius: 16px;
+	}
+
+	.fiche h1 {
+		font-size: 26px;
+	}
+
+	.ligne,
+	.entete-plus-tard {
+		transition: background-color 0.1s;
+	}
+
+	.bloc > .ligne {
+		width: calc(100% + 16px);
+		padding: 8px;
+		margin: 0 -8px;
+	}
+
+	.bloc > .ligne:is(:hover, [aria-current="true"]) {
+		border-color: transparent;
+		border-radius: 10px;
+	}
+
+	.ligne:hover:not(:disabled),
+	button.valeur:hover:not(:disabled) {
+		background: var(--surface-2);
+	}
+
+	.bloc > .ligne[aria-current="true"],
+	.plus-tard[aria-current="true"] {
+		background: var(--choisi);
+	}
+
+	.blocs-depense {
+		display: block;
+		columns: 2 280px;
+		column-gap: 14px;
+	}
+
+	.blocs-depense > .bloc {
+		margin-bottom: 14px;
+		break-inside: avoid;
+	}
+
+	.actions-poste > *,
+	.boutons-fiche > * {
+		flex: none;
+	}
+}

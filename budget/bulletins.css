@@ -1,70 +1,72 @@
-/* Les bulletins d'un mois de salaire, dans sa fiche (salaire.css) ; fenêtre d'ajout d'un bulletin. */
+/* Les bulletins d'un mois de salaire, dans la fiche de son compte (fiches.css) ; fenêtre d'ajout d'un bulletin. */
 
-.alerte-bulletins,
-.ligne-poste .alerte-bulletins {
-	color: var(--danger);
-	font-weight: 600;
+.bulletin-du-mois,
+.bulletin {
+	display: flex;
+	min-width: 0;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 12px;
 }
 
-.jours-manquants,
-.entete-bulletin,
-.actions-bulletin {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 4px 12px;
+.bulletin-du-mois > p {
+	margin: 0;
 }
 
 .jours-manquants {
-	padding: 10px 12px;
-	margin-bottom: 8px;
-	border-radius: var(--rayon);
-	background: color-mix(in srgb, var(--danger) 12%, transparent);
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 14px;
+	border-radius: 10px;
+	background: color-mix(in srgb, var(--danger) 10%, var(--surface));
 	font-weight: 600;
 }
 
 .jours-manquants.attendu {
-	background: var(--surface-2);
+	background: var(--fond);
 	font-weight: 400;
 }
 
-.autre-bulletin {
-	margin-top: 12px;
-}
-
 .bulletin + .bulletin {
-	margin-top: 16px;
+	padding-top: 12px;
+	border-top: 1px solid var(--bord);
 }
 
-.entete-bulletin .detail {
-	display: block;
-}
-
-.entete-bulletin .montant {
-	font-size: 20px;
-}
-
+.entete-bulletin,
 .boutons-bulletin {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 8px;
+	gap: 8px 12px;
 }
 
-.actions-bulletin a {
-	color: var(--accent-fonce);
+.boutons-bulletin button {
+	min-height: 44px;
+	font-size: 16px;
 	font-weight: 600;
 }
 
-.bulletin .case-validee {
+.bulletin-du-mois .case-validee {
 	min-height: 44px;
 	margin: 0;
 }
 
+.bulletin-du-mois .case-validee input {
+	width: 22px;
+	height: 22px;
+	flex-shrink: 0;
+	accent-color: var(--accent);
+}
+
+.bulletin-du-mois > .bouton-lien {
+	align-self: flex-start;
+	text-align: left;
+}
+
 .apercu-bulletin {
 	width: 100%;
-	height: min(70vh, 640px);
+	height: min(60vh, 460px);
 	border: 1px solid var(--bord);
 	border-radius: 10px;
 	background: #fff;

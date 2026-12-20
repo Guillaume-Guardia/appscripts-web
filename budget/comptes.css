@@ -1,22 +1,21 @@
-/* Onglet Comptes : la pastille de la banque, le lien de connexion et la fenêtre « Modifier le
-   compte ». */
+/* La pastille d'une banque et la fenêtre « Modifier le compte ». */
 
 .pastille-banque {
 	display: inline-flex;
-	width: 44px;
-	height: 44px;
+	width: 36px;
+	height: 36px;
 	flex-shrink: 0;
 	align-items: center;
 	justify-content: center;
-	border-radius: 12px;
+	border-radius: 9px;
 	color: #fff;
-	font-size: 16px;
+	font-size: 14px;
 	font-weight: 700;
 	letter-spacing: 0.02em;
 }
 
 .pastille-banque.longue {
-	font-size: 13px;
+	font-size: 12px;
 }
 
 .pastille-banque.grande {
@@ -28,18 +27,6 @@
 
 .pastille-banque.grande.longue {
 	font-size: 16px;
-}
-
-.se-connecter {
-	display: inline-flex;
-	min-height: 40px;
-	align-items: center;
-	padding: 0 14px;
-	border: 1px solid var(--bord);
-	border-radius: 999px;
-	color: var(--accent-fonce);
-	font-weight: 600;
-	text-decoration: none;
 }
 
 /* Fenêtre « Modifier le compte » : l'aperçu de la pastille et le choix de sa couleur */
