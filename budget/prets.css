@@ -1,0 +1,160 @@
+/* Les prêts et les dépenses payées en plusieurs fois : vue Prêts de l'onglet Dépenses, fiche. */
+
+/* Barre : réglé, ce mois-ci, à venir */
+.barre-pret {
+	display: flex;
+	height: 10px;
+	overflow: hidden;
+	border-radius: 5px;
+	background: var(--surface-2);
+}
+
+.barre-pret > span {
+	flex-basis: 0;
+}
+
+.barre-pret.cases {
+	gap: 3px;
+	overflow: visible;
+	background: none;
+}
+
+.barre-pret.cases > span {
+	border-radius: 3px;
+}
+
+.payee {
+	background: var(--accent);
+}
+
+.du-mois {
+	min-width: 4px;
+	background: color-mix(in srgb, var(--accent) 50%, var(--surface));
+}
+
+.restante {
+	background: var(--surface-2);
+}
+
+.legende-pret {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 16px;
+	margin: 0 4px;
+	color: var(--texte-doux);
+	font-size: 13px;
+}
+
+.legende-pret > span {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.pastille-pret {
+	width: 10px;
+	height: 10px;
+	border-radius: 3px;
+}
+
+/* Vue Prêts */
+.totaux-prets {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+	padding: 14px 16px;
+}
+
+.totaux-prets > div {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.totaux-prets .montant {
+	font-size: 24px;
+}
+
+.totaux-prets .detail {
+	font-size: 13px;
+}
+
+.section-prets {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.section-prets > h2 {
+	margin: 4px 4px -4px;
+	color: var(--texte-doux);
+	font-size: 15px;
+}
+
+.pied-pret {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 4px 12px;
+	margin: 0;
+	color: var(--texte-doux);
+	font-size: 14px;
+}
+
+.pied-pret .montant {
+	color: var(--texte);
+}
+
+/* Fiche */
+.pourcentage-pret {
+	font-size: 26px;
+}
+
+.bloc > .barre-pret {
+	margin-bottom: 10px;
+}
+
+.source-valeur {
+	display: block;
+	font-size: 13px;
+}
+
+.echeancier {
+	width: 100%;
+	border-collapse: collapse;
+	font-variant-numeric: tabular-nums;
+}
+
+.echeancier :is(th, td) {
+	padding: 9px 0;
+	border-top: 1px solid var(--bord);
+	text-align: right;
+}
+
+.echeancier :is(th, td):first-child {
+	text-align: left;
+}
+
+.echeancier th {
+	color: var(--texte-doux);
+	font-size: 13px;
+	font-weight: 400;
+}
+
+.echeancier :is(th, td) + :is(th, td) {
+	padding-left: 12px;
+}
+
+.suite-echeancier > summary {
+	display: flex;
+	min-height: 44px;
+	align-items: center;
+	border-top: 1px solid var(--bord);
+	color: var(--accent);
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.suite-echeancier[open] > summary {
+	display: none;
+}

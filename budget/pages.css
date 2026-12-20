@@ -467,3 +467,13 @@ main:has(.cadre) {
 	font-size: 17px;
 	font-weight: 600;
 }
+
+/* Un virement qui attend les salaires du mois */
+.tache.en-attente {
+	color: var(--texte-doux);
+	cursor: not-allowed;
+}
+
+.tache.en-attente .case-tache {
+	border-style: dashed;
+}
