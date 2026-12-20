@@ -275,6 +275,22 @@
 	scroll-margin: 140px 0 20px;
 }
 
+/* « Nouveau passage » et, à droite, le jour qu'il raconte. */
+.entete-saisie {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.entete-saisie input[type="date"] {
+	width: auto;
+	min-height: 36px;
+	margin: 0;
+	padding: 4px 8px;
+	font-size: 14px;
+}
+
 .saisie textarea {
 	font-family: var(--serif);
 	font-size: 18px;
