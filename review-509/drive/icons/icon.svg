@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+	<title>Drive</title>
+	<rect width="512" height="512" rx="112" fill="#1f6f6a" />
+	<path fill="#f4f1ea" d="M96 152c0-13 11-24 24-24h92l36 36h144c13 0 24 11 24 24v172c0 13-11 24-24 24H120c-13 0-24-11-24-24z" />
+	<rect x="96" y="200" width="320" height="16" fill="#1f6f6a" />
+	<g fill="#1f6f6a">
+		<rect x="176" y="248" width="160" height="14" rx="7" />
+		<rect x="176" y="282" width="160" height="14" rx="7" />
+		<rect x="176" y="316" width="104" height="14" rx="7" />
+	</g>
+</svg>

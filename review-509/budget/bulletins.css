@@ -1,0 +1,103 @@
+/* Les bulletins d'un mois de salaire, dans la fiche de son compte (fiches.css) ; fenêtre d'ajout d'un bulletin. */
+
+.bulletin-du-mois,
+.bulletin {
+	display: flex;
+	min-width: 0;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 12px;
+}
+
+.bulletin-du-mois > p {
+	margin: 0;
+}
+
+.jours-manquants {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 14px;
+	border-radius: 10px;
+	background: color-mix(in srgb, var(--danger) 10%, var(--surface));
+	font-weight: 600;
+}
+
+.jours-manquants.attendu {
+	background: var(--fond);
+	font-weight: 400;
+}
+
+.bulletin + .bulletin {
+	padding-top: 12px;
+	border-top: 1px solid var(--bord);
+}
+
+.entete-bulletin,
+.boutons-bulletin {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+}
+
+.boutons-bulletin button {
+	min-height: 44px;
+	font-size: 16px;
+	font-weight: 600;
+}
+
+.bulletin-du-mois .case-validee {
+	min-height: 44px;
+	margin: 0;
+}
+
+.bulletin-du-mois .case-validee input {
+	width: 22px;
+	height: 22px;
+	flex-shrink: 0;
+	accent-color: var(--accent);
+}
+
+.bulletin-du-mois > .bouton-lien {
+	align-self: flex-start;
+	text-align: left;
+}
+
+.apercu-bulletin {
+	width: 100%;
+	height: min(60vh, 460px);
+	border: 1px solid var(--bord);
+	border-radius: 10px;
+	background: #fff;
+}
+
+.choix-bulletin {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+.choix-bulletin span {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	font-weight: 600;
+	font-size: 14px;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.choix-bulletin .bouton-icone {
+	border: 1px solid var(--bord);
+	border-radius: 50%;
+	background: var(--surface);
+}
+
+.case-validee {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 12px;
+}
