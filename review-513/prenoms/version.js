@@ -1,6 +1,6 @@
 // Généré par scripts/publier-web.mjs : version de l'app, affichée dans le menu.
 self.VERSION_APP = "1.181.0";
-self.REVIEW = "PR #513 @ 6f18045";
+self.REVIEW = "PR #513 @ 564e5f4";
 self.REVIEW_DOSSIER = "513";
 if (self.document && !self.BANDEAU_REVIEW) {
 	self.BANDEAU_REVIEW = true;
@@ -27,5 +27,5 @@ if (self.document && !self.BANDEAU_REVIEW) {
 		document.body.append(bandeau);
 	});
 }
-self.EMPREINTE_APP = "2b387fb0370b";
+self.EMPREINTE_APP = "2a5e3064c63d";
 self.FICHIERS_APP = ["./","app.js","config.js","donnees/prenoms.json","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/icon.svg","index.html","manifest.webmanifest","style.css","version.js","../shared/base.css","../shared/config.js","../shared/vendor/qrcode.min.js"];
