@@ -1,0 +1,368 @@
+/* Lecture : une page de livre à la fois, où l'on écrit aussi. */
+
+.pages {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin-bottom: 10px;
+}
+
+.pages select {
+	flex: 1;
+	min-width: 0;
+	padding: 10px 6px;
+}
+
+.pages button {
+	flex: none;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	display: grid;
+	place-items: center;
+}
+
+.pages button[aria-pressed="true"] {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: var(--sur-accent);
+}
+
+.zone-page {
+	scroll-margin-top: 130px;
+}
+
+.page {
+	padding: 20px 20px 16px;
+	font-family: var(--serif);
+	font-size: 18px;
+	line-height: 1.6;
+}
+
+.page .titre-livre {
+	margin: 0;
+	font-size: 13px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--texte-doux);
+}
+
+.page h2 {
+	margin: 4px 0 16px;
+	font-size: 24px;
+	line-height: 1.25;
+}
+
+.page p,
+.page ul,
+.page ol,
+.page blockquote {
+	margin: 0 0 0.6em;
+	overflow-wrap: anywhere;
+}
+
+.page h4 {
+	margin: 0.8em 0 0.4em;
+	font-size: 19px;
+}
+
+.page blockquote {
+	padding-left: 14px;
+	border-left: 3px solid var(--bord);
+	color: var(--texte-doux);
+}
+
+.page pre {
+	overflow-x: auto;
+	padding: 10px;
+	font-size: 14px;
+	line-height: 1.4;
+	background: var(--surface-2);
+	border-radius: 8px;
+}
+
+.page code {
+	font-size: 0.85em;
+}
+
+.page .image-absente {
+	font-style: italic;
+	color: var(--texte-doux);
+}
+
+.page a {
+	color: var(--accent-fonce);
+}
+
+.numero-page {
+	margin: 10px 0 0;
+	text-align: center;
+	font-size: 13px;
+	color: var(--texte-doux);
+}
+
+/* Un passage, et ses boutons en marge */
+
+.passage {
+	display: flex;
+	gap: 4px;
+	margin-right: -14px;
+}
+
+.passage > div:first-child {
+	flex: 1;
+	min-width: 0;
+	margin-left: -8px;
+	padding: 4px 8px;
+	border-radius: 8px;
+}
+
+.passage .modifiable {
+	cursor: text;
+}
+
+.passage .modifiable:active {
+	background: var(--surface-2);
+}
+
+.en-attente {
+	color: var(--texte-doux);
+}
+
+.page .detail {
+	margin: 0;
+	font-family: system-ui, sans-serif;
+	font-size: 13px;
+	color: var(--accent-fonce);
+}
+
+.marge {
+	flex: none;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+}
+
+.marge button {
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	display: grid;
+	place-items: center;
+	border: 0;
+	background: transparent;
+	color: var(--accent-fonce);
+}
+
+/* Le texte se touche pour être réécrit : le crayon n'apparaît qu'au clavier ou à la souris. */
+.marge .crayon {
+	opacity: 0;
+	height: 0;
+	min-height: 0;
+	overflow: hidden;
+}
+
+.passage:hover .crayon,
+.marge .crayon:focus-visible {
+	opacity: 1;
+	height: 32px;
+}
+
+@media (hover: none) {
+	.passage:hover .crayon:not(:focus-visible) {
+		opacity: 0;
+		height: 0;
+	}
+}
+
+.suite {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 14px;
+	font-family: system-ui, sans-serif;
+	font-size: 16px;
+}
+
+.suite button {
+	flex: 1;
+	min-height: 50px;
+	border: 1.5px dashed var(--accent);
+	border-radius: 12px;
+	background: transparent;
+	color: var(--accent-fonce);
+	font-weight: 600;
+}
+
+/* Photos d'un passage */
+
+.photos {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 6px;
+	margin: 6px 0 8px;
+}
+
+.photos button {
+	aspect-ratio: 1;
+	padding: 0;
+	border: 0;
+	border-radius: 6px;
+	background: var(--surface-2);
+	overflow: hidden;
+}
+
+/* Nombre impair : la première prend toute la largeur. */
+.photos button:first-child:nth-last-child(odd) {
+	grid-column: span 2;
+	aspect-ratio: 4 / 3;
+}
+
+.photos img,
+.photos-jointes img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.photo-attendue {
+	display: grid;
+	place-items: center;
+	height: 100%;
+	font-family: system-ui, sans-serif;
+	font-size: 13px;
+	color: var(--texte-doux);
+}
+
+.photo-agrandie {
+	width: 100vw;
+	max-width: none;
+	height: 100dvh;
+	max-height: none;
+	padding: 0;
+	border: 0;
+	background: #17111f;
+}
+
+.photo-agrandie button {
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	cursor: zoom-out;
+}
+
+.photo-agrandie img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+/* Saisie, à sa place dans la page */
+
+.saisie {
+	margin: 8px -10px;
+	padding: 4px 12px 12px;
+	border: 1.5px solid var(--accent);
+	border-radius: 12px;
+	font-family: system-ui, sans-serif;
+	font-size: 16px;
+	line-height: 1.45;
+	scroll-margin: 140px 0 20px;
+}
+
+.saisie textarea {
+	font-family: var(--serif);
+	font-size: 18px;
+	min-height: 130px;
+	max-height: 60dvh;
+	field-sizing: content;
+}
+
+.photos-jointes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	padding: 0;
+	list-style: none;
+}
+
+.page .photos-jointes {
+	margin: 8px 0 0;
+}
+
+.photos-jointes li {
+	position: relative;
+	width: 72px;
+	height: 72px;
+	border-radius: 8px;
+	background: var(--surface-2);
+}
+
+.photos-jointes img {
+	border-radius: 8px;
+}
+
+.photos-jointes button {
+	position: absolute;
+	top: -8px;
+	right: -8px;
+	width: 32px;
+	min-height: 32px;
+	padding: 0;
+	line-height: 1;
+}
+
+.saisie .case {
+	margin-top: 4px;
+	font-size: 14px;
+}
+
+.outils {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 6px;
+}
+
+.outils > button:not(.annuler, .bouton-principal, .ecoute),
+.saisie .outils .bouton-fichier {
+	flex: none;
+	position: relative;
+	width: 44px;
+	height: 44px;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	place-items: center;
+	border: 1px solid var(--bord);
+	border-radius: 50%;
+	cursor: pointer;
+}
+
+.outils .bouton-fichier:focus-within {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+.outils .annuler {
+	margin-left: auto;
+	border: 0;
+	background: none;
+}
+
+.outils .ecoute {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 48px;
+	border-color: var(--danger);
+	color: var(--danger);
+	font-weight: 600;
+}

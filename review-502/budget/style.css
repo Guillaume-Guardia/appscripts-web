@@ -1,0 +1,75 @@
+/* Styles propres à Budget ; le reste est dans ../shared/base.css. */
+
+:root {
+	--fond: #f3f5f4;
+	--surface: #ffffff;
+	--surface-2: #e1e7e4;
+	--texte: #1b2523;
+	--texte-doux: #56635f;
+	--bord: #dde3e0;
+	--accent: #2d6a4f;
+	--accent-fonce: #1f4d38;
+	--entete: #2d6a4f;
+	/* Ce qui est choisi : l'onglet, la ligne dont la fiche est à côté */
+	--choisi: #e1ece6;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--accent: #8fd1ad;
+		--accent-fonce: #b7e4c9;
+		--sur-accent: #0f2419;
+		--entete: #1c3a2b;
+		--choisi: #24392f;
+	}
+}
+
+:root[data-theme="dark"] {
+	--accent: #8fd1ad;
+	--accent-fonce: #b7e4c9;
+	--sur-accent: #0f2419;
+	--entete: #1c3a2b;
+	--choisi: #24392f;
+}
+
+/* Toute la largeur d'un grand écran */
+main {
+	max-width: 1280px;
+}
+
+.detail {
+	font-size: 14px;
+	color: var(--texte-doux);
+}
+
+.montant {
+	white-space: nowrap;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+/* Choix en pastilles : la répartition d'un compte, la durée d'un rattrapage */
+.choix-repartition {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	padding: 0;
+	border: 0;
+	margin: 10px 0 4px;
+}
+
+.choix-repartition button {
+	min-height: 34px;
+	padding: 4px 14px;
+	border: 1px solid var(--bord);
+	border-radius: 999px;
+	background: var(--surface);
+	color: var(--texte);
+	font-size: 14px;
+}
+
+.choix-repartition button[aria-pressed="true"] {
+	border-color: var(--accent);
+	background: var(--accent);
+	color: var(--sur-accent);
+}

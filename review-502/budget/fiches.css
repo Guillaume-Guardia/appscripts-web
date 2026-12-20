@@ -1,0 +1,185 @@
+/* Fiches d'un compte et d'une dépense ; vues de l'onglet Dépenses. */
+
+.solde-fiche {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 12px 0 10px;
+}
+
+.solde-fiche .detail {
+	display: block;
+}
+
+.solde-fiche > strong {
+	font-size: 28px;
+	white-space: nowrap;
+}
+
+/* Un salaire : les mois d'une année et leur bulletin */
+.ligne-mois {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	border-top: 1px solid var(--bord);
+}
+
+.ligne-mois .ligne {
+	min-width: 0;
+	min-height: 56px;
+	flex: 1;
+	border-top: 0;
+}
+
+.ligne-mois .montant {
+	font-weight: 400;
+}
+
+.ligne-mois .ligne:not(:has(.montant)) .chevron {
+	order: -1;
+	margin-right: -4px;
+}
+
+.nom-mois,
+.calendrier-salaire strong {
+	text-transform: capitalize;
+}
+
+.mois-salaire .bulletin-du-mois {
+	padding-bottom: 14px;
+}
+
+.salaire {
+	display: grid;
+	gap: 18px;
+	align-items: start;
+	grid-template-columns: minmax(230px, 2fr) minmax(0, 3fr);
+	padding: 4px 0 16px;
+}
+
+.calendrier-salaire {
+	display: grid;
+	gap: 8px;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.calendrier-salaire button {
+	display: flex;
+	min-height: 62px;
+	flex-direction: column;
+	justify-content: space-between;
+	padding: 8px 10px;
+	border: 2px solid transparent;
+	border-radius: 10px;
+	background: var(--fond);
+	text-align: left;
+}
+
+.calendrier-salaire strong {
+	font-weight: 600;
+}
+
+.calendrier-salaire span {
+	color: var(--texte-doux);
+	font-size: 15px;
+}
+
+.calendrier-salaire .en-manque {
+	background: color-mix(in srgb, var(--danger) 10%, var(--surface));
+}
+
+.calendrier-salaire .en-manque span {
+	color: var(--danger);
+	font-weight: 600;
+}
+
+.calendrier-salaire button[aria-pressed="true"] {
+	border-color: var(--accent);
+}
+
+/* Dépenses */
+.choix-vue {
+	display: flex;
+	gap: 4px;
+	padding: 4px;
+	border: 0;
+	margin: 14px 0 0;
+	border-radius: 14px;
+	background: var(--surface-2);
+}
+
+.choix-vue button {
+	min-height: 46px;
+	flex: 1;
+	padding: 0 8px;
+	border: 0;
+	border-radius: 10px;
+	background: transparent;
+	color: var(--texte-doux);
+	font-weight: 600;
+}
+
+.choix-vue button[aria-pressed="true"] {
+	background: var(--surface);
+	color: var(--texte);
+}
+
+.colonne-liste > .detail {
+	margin: 0 4px;
+}
+
+.plus-tard {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 12px 16px;
+}
+
+.entete-plus-tard {
+	display: grid;
+	width: 100%;
+	min-height: 48px;
+	gap: 2px 12px;
+	grid-template-columns: minmax(0, 1fr) auto;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	color: var(--texte);
+	font-size: 19px;
+	text-align: left;
+}
+
+.entete-plus-tard .detail {
+	font-size: 16px;
+}
+
+.etat-argent {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 14px 0;
+	border-top: 1px solid var(--bord);
+}
+
+.texte-contrat {
+	padding: 10px 0;
+	border-top: 1px solid var(--bord);
+	overflow-wrap: anywhere;
+	white-space: pre-line;
+}
+
+.bloc .texte-contrat {
+	margin: 0;
+}
+
+.boutons-fiche:empty {
+	display: none;
+}
+
+.texte-contrat + .boutons-fiche,
+.valeur + .boutons-fiche {
+	padding-top: 12px;
+	border-top: 1px solid var(--bord);
+}

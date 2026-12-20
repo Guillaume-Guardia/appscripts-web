@@ -1,0 +1,144 @@
+/* Candidatures : statut en pastille et fiche d'une candidature. */
+
+/* Statut d'une candidature, en pastille */
+.statut {
+	display: inline-block;
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: var(--surface-2);
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.statut.ferme {
+	color: var(--texte-doux);
+}
+
+.statut.entretien {
+	background: var(--accent);
+	color: var(--sur-accent, #fff);
+}
+
+/* Fiche d'une candidature */
+.fiche h3 {
+	margin: 16px 0 6px;
+	font-size: 15px;
+}
+
+.actions-fiche {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+.ligne-fiche {
+	display: block;
+	width: 100%;
+	padding: 8px 0;
+	border: none;
+	border-bottom: 1px solid var(--surface-2);
+	background: transparent;
+	color: inherit;
+	text-align: left;
+}
+
+/* Liens de la fiche : l'offre, le site où elle a été trouvée */
+.liens-fiche {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 16px;
+}
+
+/* Onglet Candidatures : un bloc par entreprise, ses candidatures dessous */
+.brique-entreprise {
+	padding: 0;
+	margin-bottom: 12px;
+	overflow: hidden;
+}
+
+.tete-brique,
+.ligne-brique {
+	display: block;
+	width: 100%;
+	min-height: 44px;
+	padding: 10px 14px;
+	border: none;
+	border-radius: 0;
+	background: transparent;
+	text-align: left;
+	color: inherit;
+}
+
+.tete-brique {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 8px;
+	background: var(--surface-2);
+}
+
+.tete-brique h3 {
+	margin: 0;
+	font-size: 17px;
+	overflow-wrap: anywhere;
+}
+
+.ligne-brique {
+	border-top: 1px solid var(--bord);
+}
+
+.ligne-brique h4 {
+	margin: 0;
+	font-size: 15px;
+	overflow-wrap: anywhere;
+}
+
+.ligne-brique p {
+	margin: 2px 0 0;
+}
+
+.ligne-brique.inactive {
+	opacity: 0.7;
+}
+
+/* Préparation des entretiens : une partie de la présentation se déplie, le texte garde ses lignes */
+.partie-preparation {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.element-preparation {
+	border: 1px solid var(--bord);
+	border-radius: 10px;
+	padding: 8px 12px;
+}
+
+.element-preparation summary {
+	min-height: 32px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.texte-preparation {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+/* Caractéristiques d'une entreprise (définition, création…) : libellé au-dessus de la valeur. */
+.caracteristiques-entreprise {
+	margin: 0 0 0.75rem;
+}
+
+.caracteristiques-entreprise dt {
+	font-size: 0.8rem;
+	color: var(--texte-doux);
+}
+
+.caracteristiques-entreprise dd {
+	margin: 0 0 0.5rem;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
