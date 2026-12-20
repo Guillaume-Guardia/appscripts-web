@@ -1,9 +1,14 @@
-/* Styles propres à Journal ; le reste est dans ../shared/base.css. */
+/* Styles propres à Journal ; le reste est dans ../shared/base.css. Voir aussi bibliotheque.css,
+   livre-pris.css et lecture.css. */
 
 :root {
 	--accent: #6a4c93;
 	--accent-fonce: #523a73;
 	--entete: #6a4c93;
+	--serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+	--bois: #a98f64;
+	--planche: #d3c5a6;
+	--fond-etagere: #e9e0cd;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -12,6 +17,9 @@
 		--accent-fonce: #dac8f0;
 		--sur-accent: #1e1430;
 		--entete: #3a2a52;
+		--bois: #54452d;
+		--planche: #6b5a3d;
+		--fond-etagere: #2a2419;
 	}
 }
 
@@ -20,84 +28,30 @@
 	--accent-fonce: #dac8f0;
 	--sur-accent: #1e1430;
 	--entete: #3a2a52;
+	--bois: #54452d;
+	--planche: #6b5a3d;
+	--fond-etagere: #2a2419;
 }
 
-.ecrit-aujourdhui {
-	margin: 0 0 10px;
-	font-size: 14px;
-	color: var(--texte-doux);
-}
-
-.ecrit-aujourdhui::before {
-	content: "";
-	display: inline-block;
-	width: 8px;
-	height: 8px;
-	margin-right: 8px;
-	border-radius: 50%;
-	background: var(--accent);
-	vertical-align: 1px;
-}
-
-.ecrit-aujourdhui.ecrit::before {
-	background: var(--vert);
-}
-
-.saisie {
-	padding: 16px;
-}
-
-.saisie textarea {
-	min-height: 180px;
-	resize: vertical;
-}
-
-.notes-du-jour ul {
-	list-style: none;
-	margin: 0;
+/* Lu par les lecteurs d'écran, pas affiché. */
+.masque,
+input.masque[type] {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	min-height: 0;
+	margin: -1px;
 	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
 }
 
-.note {
-	padding: 10px 14px;
-	margin-bottom: 8px;
-}
-
-.note[aria-busy="true"] {
-	opacity: 0.55;
-}
-
-.note p {
-	margin: 0;
-	overflow-wrap: anywhere;
-}
-
-.note .quand {
-	color: var(--texte-doux);
-	font-size: 13px;
-	margin-bottom: 2px;
-}
-
-.onglets {
-	display: flex;
-	gap: 4px;
-	padding: 4px;
+.reprise {
+	width: 100%;
 	margin-bottom: 12px;
-	background: var(--surface-2);
-	border-radius: var(--rayon);
-}
-
-.onglets button {
-	flex: 1;
-	min-height: 40px;
-	border: none;
-	background: transparent;
-	color: var(--texte-doux);
+	border-color: var(--accent);
+	color: var(--accent-fonce);
 	font-weight: 600;
-}
-
-.onglets button[aria-selected="true"] {
-	background: var(--surface);
-	color: var(--texte);
-	box-shadow: var(--ombre);
 }

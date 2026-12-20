@@ -1,7 +1,7 @@
 {
 	"name": "Journal",
 	"short_name": "Journal",
-	"description": "Les notes du jour, rédigées en chapitres et lues comme un livre.",
+	"description": "Une bibliothèque de livres à lire et à compléter, au clavier, au micro ou en photos.",
 	"lang": "fr",
 	"id": "./",
 	"start_url": "./",
