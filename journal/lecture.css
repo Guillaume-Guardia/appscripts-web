@@ -163,14 +163,50 @@
 	background: var(--surface-2);
 }
 
-.en-attente {
-	color: var(--texte-doux);
-}
-
 /* Passage lu à voix haute, dans la couleur du livre. */
 .passage.lu > div:first-child {
 	background: color-mix(in srgb, var(--entete) 18%, transparent);
 	transition: background 0.3s;
+}
+
+/* En attente de l'envoi ou de la CI : lisible, mais visiblement pris. */
+.en-attente {
+	color: var(--texte-doux);
+}
+
+.en-attente > div:first-child {
+	background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+	cursor: not-allowed;
+}
+
+.en-attente .detail {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--texte-doux);
+}
+
+.en-attente .detail::before {
+	content: "";
+	flex: none;
+	width: 9px;
+	height: 9px;
+	border: 2px solid currentColor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	animation: tourne 1.2s linear infinite;
+}
+
+@keyframes tourne {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.en-attente .detail::before {
+		animation: none;
+	}
 }
 
 .page .detail {
