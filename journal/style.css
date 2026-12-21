@@ -9,6 +9,11 @@
 	--bois: #a98f64;
 	--planche: #d3c5a6;
 	--fond-etagere: #e9e0cd;
+	--rouge: #b3261e;
+	--orange: #a85400;
+	--vert: #2e7d32;
+	--bleu: #1d5fa8;
+	--violet: #6a4c93;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -20,6 +25,11 @@
 		--bois: #54452d;
 		--planche: #6b5a3d;
 		--fond-etagere: #2a2419;
+		--rouge: #ff8a80;
+		--orange: #ffb366;
+		--vert: #81c784;
+		--bleu: #8ab4f8;
+		--violet: #c3a6e6;
 	}
 }
 
@@ -31,6 +41,11 @@
 	--bois: #54452d;
 	--planche: #6b5a3d;
 	--fond-etagere: #2a2419;
+	--rouge: #ff8a80;
+	--orange: #ffb366;
+	--vert: #81c784;
+	--bleu: #8ab4f8;
+	--violet: #c3a6e6;
 }
 
 /* Lu par les lecteurs d'écran, pas affiché. */

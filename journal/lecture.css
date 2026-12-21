@@ -61,6 +61,44 @@
 	overflow-wrap: anywhere;
 }
 
+/* Texte justifié, avec césure (le document est en français). */
+.page p,
+.page li,
+.page blockquote {
+	text-align: justify;
+	hyphens: auto;
+}
+
+/* Couleurs du texte : surligné dans la couleur du livre, ou une des teintes de style.css. */
+.page mark,
+.palette mark {
+	padding: 0 0.1em;
+	border-radius: 3px;
+	background: color-mix(in srgb, var(--entete) 30%, transparent);
+	color: inherit;
+}
+
+.couleur-rouge,
+.teinte-rouge {
+	color: var(--rouge);
+}
+.couleur-orange,
+.teinte-orange {
+	color: var(--orange);
+}
+.couleur-vert,
+.teinte-vert {
+	color: var(--vert);
+}
+.couleur-bleu,
+.teinte-bleu {
+	color: var(--bleu);
+}
+.couleur-violet,
+.teinte-violet {
+	color: var(--violet);
+}
+
 .page h4 {
 	margin: 0.8em 0 0.4em;
 	font-size: 19px;
@@ -363,6 +401,52 @@
 .outils .bouton-fichier:focus-within {
 	outline: 2px solid var(--accent);
 	outline-offset: 2px;
+}
+
+.couleurs-saisie {
+	position: relative;
+}
+
+.couleurs-saisie > button {
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	display: grid;
+	place-items: center;
+	border: 1px solid var(--bord);
+	border-radius: 50%;
+}
+
+.couleurs-saisie > button[aria-expanded="true"] {
+	border-color: var(--accent);
+	color: var(--accent-fonce);
+}
+
+/* Teintes au-dessus du bouton, hors du flux des outils. */
+.palette {
+	position: absolute;
+	bottom: calc(100% + 6px);
+	left: 0;
+	z-index: 2;
+	display: flex;
+	gap: 4px;
+	min-width: 0;
+	margin: 0;
+	padding: 6px;
+	border: 1px solid var(--bord);
+	border-radius: 12px;
+	background: var(--surface);
+	box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
+}
+
+.palette button {
+	width: 40px;
+	height: 40px;
+	min-height: 0;
+	padding: 0;
+	font-family: var(--serif);
+	font-size: 18px;
+	font-weight: 700;
 }
 
 .outils .annuler {
