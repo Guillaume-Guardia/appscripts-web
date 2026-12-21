@@ -167,6 +167,12 @@
 	color: var(--texte-doux);
 }
 
+/* Passage lu à voix haute, dans la couleur du livre. */
+.passage.lu > div:first-child {
+	background: color-mix(in srgb, var(--entete) 18%, transparent);
+	transition: background 0.3s;
+}
+
 .page .detail {
 	margin: 0;
 	font-family: system-ui, sans-serif;
