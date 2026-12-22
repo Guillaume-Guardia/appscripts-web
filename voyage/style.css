@@ -649,7 +649,7 @@ main:has(#ecran-objets) {
 	color: var(--texte-doux);
 }
 
-/* Propriétaire : catalogue commun, ou objet à moi. */
+/* Badge : objet emporté une fois pour le groupe. */
 
 .proprio {
 	display: inline-block;
@@ -703,8 +703,37 @@ main:has(#ecran-objets) {
 	border-top: 1px solid var(--bord);
 }
 
+.carte-objets li {
+	display: flex;
+	align-items: center;
+	padding-right: 14px;
+}
+
+.carte-objets li .ligne-objet {
+	flex: 1;
+	min-width: 0;
+}
+
 .carte-objets li.provisoire {
 	opacity: 0.6;
+}
+
+/* Objet que je ne prends pas : estompé, l'interrupteur reste net. */
+.carte-objets li.pas-pris .ligne-objet,
+.tableau-objets tr.pas-pris > :not(.col-prends) {
+	opacity: 0.5;
+}
+
+.interrupteur-prends {
+	display: inline-flex;
+	align-items: center;
+	flex-shrink: 0;
+	min-height: 44px;
+}
+
+.interrupteur-prends input:disabled {
+	cursor: default;
+	opacity: 0.5;
 }
 
 .ligne-objet {
@@ -842,13 +871,18 @@ button.ligne-objet:active {
 }
 
 .tableau-objets .col-categorie,
-.tableau-objets .col-compte {
+.tableau-objets .col-pour {
 	white-space: nowrap;
 	color: var(--texte-doux);
 }
 
 .tableau-objets tr.provisoire {
 	opacity: 0.6;
+}
+
+.tableau-objets .col-prends {
+	width: 1%;
+	text-align: center;
 }
 
 .tableau-objets .col-actions {
@@ -1136,4 +1170,14 @@ button.ligne-objet:active {
 	.seulement-petit {
 		display: none;
 	}
+}
+
+/* Voyage : liste commune puis liste personnelle. */
+.liste-voyage + .liste-voyage {
+	margin-top: 24px;
+}
+
+.liste-voyage .titre-section {
+	margin: 0 0 10px;
+	font-size: 18px;
 }
