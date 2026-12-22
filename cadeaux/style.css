@@ -1727,3 +1727,108 @@ input[type="date"] {
 		transition: none;
 	}
 }
+
+/* Neige (composants/Neige.tsx) : entre le fond de la page et son contenu, sans gêner les clics */
+.neige {
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	overflow: hidden;
+	pointer-events: none;
+}
+.flocon {
+	position: absolute;
+	top: -12px;
+	left: var(--x);
+	width: var(--taille);
+	height: var(--taille);
+	border-radius: 50%;
+	background: #fff;
+	/* L'ombre détache le flocon du fond beige, en thème clair */
+	box-shadow: 0 0 3px rgb(42 31 26 / 0.3);
+	opacity: var(--opacite);
+	animation:
+		neige-tombe var(--duree) linear var(--delai) infinite,
+		neige-balance var(--balancement) ease-in-out var(--delai) infinite alternate;
+}
+@keyframes neige-tombe {
+	to {
+		translate: 0 calc(100vh + 24px);
+	}
+}
+@keyframes neige-balance {
+	from {
+		transform: translateX(calc(-1 * var(--derive)));
+	}
+	to {
+		transform: translateX(var(--derive));
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.flocon {
+		top: var(--y);
+	}
+}
+
+/* Paquets (composants/Paquet.tsx) : le papier a la couleur de l'étiquette d'état du cadeau, aussi en liseré
+   sur le bord gauche de sa carte */
+.paquet {
+	--papier: var(--rouge);
+	--ruban: #f0c75e;
+	flex: none;
+	width: 34px;
+	height: 34px;
+	stroke: none;
+	overflow: visible;
+}
+.paquet.moi {
+	--papier: var(--or);
+	--ruban: var(--entete);
+}
+.paquet.libre {
+	--papier: var(--vert);
+	--ruban: var(--entete);
+}
+.paquet.pris {
+	--papier: var(--bord);
+	--ruban: var(--surface-2);
+}
+.paquet .papier {
+	fill: var(--papier);
+}
+.paquet .ruban {
+	fill: var(--ruban);
+}
+.paquet .noeud {
+	fill: none;
+	stroke: var(--ruban);
+	stroke-width: 2;
+}
+.paquet.pris .noeud {
+	stroke: var(--bord);
+}
+.couvercle {
+	transform-origin: 3px 15px;
+	transition: transform 0.25s cubic-bezier(0.3, 1.4, 0.6, 1);
+}
+/* Carte dépliée : le paquet s'ouvre */
+.carte.cadeau:not(.repliee) .couvercle {
+	transform: rotate(-14deg);
+}
+.carte.cadeau {
+	border-left-width: 5px;
+}
+.carte.cadeau:has(> .paquet.souhait) {
+	border-left-color: var(--rouge);
+}
+.carte.cadeau:has(> .paquet.libre) {
+	border-left-color: var(--vert);
+}
+.carte.cadeau:has(> .paquet.moi) {
+	border-left-color: var(--or);
+}
+@media (prefers-reduced-motion: reduce) {
+	.couvercle {
+		transition: none;
+	}
+}
