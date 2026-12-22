@@ -3106,6 +3106,20 @@ button.live-lien {
 	color: var(--vert);
 }
 
+/* Recommandations de tournois */
+
+.live-recommandations h3 {
+	margin: 12px 0 2px;
+	font-size: 13px;
+	color: var(--texte-doux);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.live-recommandations .live-tournoi .aide {
+	white-space: normal;
+}
+
 /* Fin de session : en-tête à la couleur d'accent, tickets, commentaires, bouton d'envoi */
 
 .live > .live-fin {
